@@ -1,0 +1,1372 @@
+[gd_scene format=3 uid="uid://cse3yvv5woq54"]
+
+[ext_resource type="PackedScene" uid="uid://dx7rth8k7ki4h" path="res://multiplayer_node.tscn" id="1_0f54c"]
+[ext_resource type="Script" uid="uid://bb7m8sfksse8g" path="res://FirstPersonDrifter/FirstPersonDrifter.cs" id="1_myinc"]
+[ext_resource type="Script" uid="uid://koxf4tgq43q4" path="res://CameraData.cs" id="2_njov2"]
+[ext_resource type="Script" uid="uid://cbvok1mby176p" path="res://PlayerData.cs" id="3_2au82"]
+[ext_resource type="Shader" uid="uid://5np8q68xplme" path="res://SpatialShaders/DepthCapture.gdshader" id="3_ivycn"]
+[ext_resource type="Script" uid="uid://tn8fcj8ehy3a" path="res://Compositor/FinalCompositorEffect.cs" id="3_q1uvj"]
+[ext_resource type="Texture2D" uid="uid://bhuywbvssgvoa" path="res://GlobalTextures/1616hsl.png" id="3_qs82m"]
+[ext_resource type="Material" uid="uid://rt4iyhcnsu2q" path="res://PaintingMaterial.tres" id="4_aq4fw"]
+[ext_resource type="Script" uid="uid://cgjtne0hskf7p" path="res://WorldMaterials.cs" id="5_ivycn"]
+[ext_resource type="Texture2D" uid="uid://dt7afrfyb6fcm" path="res://UI/Box.png" id="9_c4vo5"]
+[ext_resource type="Script" uid="uid://dbux2netvoauv" path="res://ZoomCanvas.cs" id="9_f3qia"]
+[ext_resource type="Texture2D" uid="uid://bn880bh73arc1" path="res://UI/PaintTubeSprite.png" id="10_rc7cs"]
+[ext_resource type="Texture2D" uid="uid://c1sb8kmspfd73" path="res://UI/PaintTubeSpriteCover.png" id="11_d1b21"]
+[ext_resource type="Texture2D" uid="uid://dtje42s3r3rj1" path="res://UI/HandFinger.png" id="12_ilduj"]
+[ext_resource type="Script" uid="uid://bfjqgsktf2lst" path="res://PaintButton.cs" id="12_q8vq6"]
+[ext_resource type="Script" uid="uid://dlpqur11dpujb" path="res://MouseController.cs" id="13_s2xbw"]
+[ext_resource type="Texture2D" uid="uid://ds3n46osemk5s" path="res://UI/HandClick.png" id="14_iw7q2"]
+[ext_resource type="Texture2D" uid="uid://dj1qjk2qo5ec8" path="res://UI/Hand.png" id="15_q8vq6"]
+[ext_resource type="Texture2D" uid="uid://b3tb86xstgvif" path="res://UI/HandHold.png" id="16_ctmup"]
+[ext_resource type="Texture2D" uid="uid://bfeaa2uydgna8" path="res://UI/MagHand.png" id="17_bg4i3"]
+[ext_resource type="Texture2D" uid="uid://bdnh5gs7f7py1" path="res://UI/PaintBrushHand.png" id="17_nm833"]
+[ext_resource type="Shader" uid="uid://tqn0v5bq8exh" path="res://SpatialShaders/Zoom.gdshader" id="18_iw7q2"]
+[ext_resource type="Script" uid="uid://cfwcvekqyptf1" path="res://MenuController.cs" id="18_ra0u3"]
+[ext_resource type="Texture2D" uid="uid://nyedg52wn18r" path="res://UI/Mag.png" id="20_egg54"]
+[ext_resource type="Script" uid="uid://58v4h6xsa227" path="res://MagButton.cs" id="21_f3qia"]
+[ext_resource type="Script" uid="uid://bl7f0j7c877y8" path="res://ColorScroll.cs" id="21_v2bil"]
+[ext_resource type="Texture2D" uid="uid://ccj4ucjrpor7o" path="res://UI/PaintBrush.png" id="22_bg4i3"]
+[ext_resource type="Script" uid="uid://cv25q1ejovc5p" path="res://BrushButton.cs" id="23_ra0u3"]
+[ext_resource type="Texture2D" uid="uid://k3fa14x4rb53" path="res://BrushTextures/pT8.png" id="24_185a3"]
+[ext_resource type="Script" uid="uid://b0wa60jwy3r10" path="res://PaintButtonController.cs" id="25_6mxxd"]
+[ext_resource type="Texture2D" uid="uid://bv4ea8kvavi0f" path="res://UI/ArrowUp.png" id="28_180o4"]
+[ext_resource type="Texture2D" uid="uid://dxk7soii3r4p5" path="res://UI/ArrowDown.png" id="29_td4qv"]
+[ext_resource type="Texture2D" uid="uid://buoa7vcukwpvn" path="res://BrushTextures/pT3.png" id="32_5f4kg"]
+[ext_resource type="Texture2D" uid="uid://bc6ylmo1ke1sx" path="res://BrushTextures/pT6.png" id="33_4lu35"]
+[ext_resource type="Texture2D" uid="uid://cm2qh5782fljj" path="res://BrushTextures/pT7.png" id="34_2n3dp"]
+[ext_resource type="Texture2D" uid="uid://bhfvfior6mhx1" path="res://BrushTextures/pT2.png" id="35_0f54c"]
+[ext_resource type="Texture2D" uid="uid://dqljfhic87dmr" path="res://BrushTextures/pT5.png" id="36_ifirh"]
+[ext_resource type="Texture2D" uid="uid://caijg54gkq5ar" path="res://BrushTextures/circle.png" id="37_r51hy"]
+[ext_resource type="Script" uid="uid://blpv18nxn1rv5" path="res://SeverUI.cs" id="38_2n3dp"]
+[ext_resource type="Texture2D" uid="uid://cwawkjvjbpjkl" path="res://UI/BoxButton.png" id="38_4lu35"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_dqxiu"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_aq4fw"]
+render_priority = 0
+shader = ExtResource("3_ivycn")
+
+[sub_resource type="Environment" id="Environment_c4vo5"]
+background_mode = 1
+background_color = Color(0.05882353, 0, 0, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.05882353, 0, 0, 1)
+reflected_light_source = 1
+
+[sub_resource type="CompositorEffect" id="CompositorEffect_0dyli"]
+resource_local_to_scene = false
+resource_name = ""
+enabled = true
+effect_callback_type = 4
+needs_motion_vectors = false
+needs_normal_roughness = true
+script = ExtResource("3_q1uvj")
+colorLookup = ExtResource("3_qs82m")
+metadata/_custom_type_script = "uid://tn8fcj8ehy3a"
+
+[sub_resource type="Compositor" id="Compositor_5utkn"]
+compositor_effects = Array[CompositorEffect]([SubResource("CompositorEffect_0dyli")])
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_dqxiu"]
+viewport_path = NodePath("DepthCapture")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dqxiu"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_dqxiu"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_myinc"]
+data = PackedVector3Array(-6.414917, -0.18896484, 8.359802, -6.414917, -0.18896484, -8.359802, -6.414917, 0.18896484, -8.359802, 6.414917, -0.18896484, -8.359802, -6.414917, -0.18896484, -8.359802, -6.414917, -0.18896484, 8.359802, -6.414917, 0.18896484, -8.359802, -6.414917, -0.18896484, -8.359802, 6.414917, -0.18896484, -8.359802, -6.414917, 0.18896484, -8.359802, -6.414917, 0.18896484, 8.359802, -6.414917, -0.18896484, 8.359802, -6.414917, -0.18896484, 8.359802, -6.414917, 0.18896484, 8.359802, 6.414917, 0.18896484, 8.359802, 6.414917, 0.18896484, 8.359802, -6.414917, 0.18896484, 8.359802, -6.414917, 0.18896484, -8.359802, -6.414917, -0.18896484, 8.359802, 6.414917, -0.18896484, 8.359802, 6.414917, -0.18896484, -8.359802, 6.414917, 0.18896484, 8.359802, 6.414917, -0.18896484, 8.359802, -6.414917, -0.18896484, 8.359802, 6.414917, -0.18896484, -8.359802, 6.414917, -0.18896484, 8.359802, 6.414917, 0.18896484, 8.359802, 6.414917, -0.18896484, -8.359802, 6.414917, 0.18896484, -8.359802, -6.414917, 0.18896484, -8.359802, -6.414917, 0.18896484, -8.359802, 6.414917, 0.18896484, -8.359802, 6.414917, 0.18896484, 8.359802, 6.414917, 0.18896484, 8.359802, 6.414917, 0.18896484, -8.359802, 6.414917, -0.18896484, -8.359802)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_ivycn"]
+data = PackedVector3Array(-1.466156, -2.2202148, 0.74632263, -1.466156, -2.2202148, -0.74632263, -1.466156, 2.2202148, -0.74632263, 1.466156, -2.2202148, -0.74632263, -1.466156, -2.2202148, -0.74632263, -1.466156, -2.2202148, 0.74632263, -1.466156, 2.2202148, -0.74632263, -1.466156, -2.2202148, -0.74632263, 1.466156, -2.2202148, -0.74632263, -1.466156, 2.2202148, -0.74632263, -1.466156, 2.2202148, 0.74632263, -1.466156, -2.2202148, 0.74632263, -1.466156, -2.2202148, 0.74632263, -1.466156, 2.2202148, 0.74632263, 1.466156, 2.2202148, 0.74632263, 1.466156, 2.2202148, 0.74632263, -1.466156, 2.2202148, 0.74632263, -1.466156, 2.2202148, -0.74632263, -1.466156, -2.2202148, 0.74632263, 1.466156, -2.2202148, 0.74632263, 1.466156, -2.2202148, -0.74632263, 1.466156, 2.2202148, 0.74632263, 1.466156, -2.2202148, 0.74632263, -1.466156, -2.2202148, 0.74632263, 1.466156, -2.2202148, -0.74632263, 1.466156, -2.2202148, 0.74632263, 1.466156, 2.2202148, 0.74632263, 1.466156, -2.2202148, -0.74632263, 1.466156, 2.2202148, -0.74632263, -1.466156, 2.2202148, -0.74632263, -1.466156, 2.2202148, -0.74632263, 1.466156, 2.2202148, -0.74632263, 1.466156, 2.2202148, 0.74632263, 1.466156, 2.2202148, 0.74632263, 1.466156, 2.2202148, -0.74632263, 1.466156, -2.2202148, -0.74632263)
+
+[sub_resource type="Environment" id="Environment_dqxiu"]
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_g2xtj"]
+
+[sub_resource type="Compositor" id="Compositor_utgqc"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dqxiu"]
+shader = ExtResource("18_iw7q2")
+shader_parameter/_Zoom = 0.0
+shader_parameter/_Position = Vector2(0, 0)
+shader_parameter/_MousePosition = Vector2(0, 0)
+shader_parameter/_BrushSize = 0.0
+shader_parameter/_Painting = 0.0
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_0f54c"]
+properties/0/path = NodePath("../../FirstPersonDrifter:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+
+[node name="Test" type="Node3D" unique_id=216118563]
+
+[node name="DepthCapture" type="SubViewport" parent="." unique_id=125081292]
+transparent_bg = true
+mesh_lod_threshold = 0.0
+use_hdr_2d = true
+anisotropic_filtering_level = 0
+canvas_item_default_texture_filter = 0
+oversampling = false
+size = Vector2i(960, 540)
+
+[node name="DepthCamera" type="Camera3D" parent="DepthCapture" unique_id=1989778373]
+transform = Transform3D(0.70976675, 0, 0.7044368, 0, 1, 0, -0.7044368, 0, 0.70976675, 0, 0.675, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="DepthCapture/DepthCamera" unique_id=1451023079]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, -0.475)
+layers = 524288
+mesh = SubResource("QuadMesh_dqxiu")
+surface_material_override/0 = SubResource("ShaderMaterial_aq4fw")
+
+[node name="FirstPersonDrifter" type="CharacterBody3D" parent="." unique_id=261850980]
+transform = Transform3D(0.70976675, 0, 0.7044368, 0, 1, 0, -0.7044368, 0, 0.70976675, 0, 0, 0)
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+script = ExtResource("1_myinc")
+minY = -80.0
+maxY = 80.0
+sensitivityX = 1.0
+sensitivityY = 0.8
+speed = 4.0
+jumpPower = 20.0
+gravity = Vector3(0, -1, 0)
+
+[node name="Camera3D" type="Camera3D" parent="FirstPersonDrifter" unique_id=924627856 node_paths=PackedStringArray("depthCaptureViewPort")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+cull_mask = 524287
+environment = SubResource("Environment_c4vo5")
+compositor = SubResource("Compositor_5utkn")
+script = ExtResource("2_njov2")
+depthCapture = SubResource("ViewportTexture_dqxiu")
+depthCaptureViewPort = NodePath("../../DepthCapture")
+color = 61
+
+[node name="RemoteTransform3D" type="RemoteTransform3D" parent="FirstPersonDrifter/Camera3D" unique_id=1188317678]
+remote_path = NodePath("../../../DepthCapture/DepthCamera")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FirstPersonDrifter" unique_id=1806443505]
+shape = SubResource("CapsuleShape3D_dqxiu")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FirstPersonDrifter" unique_id=1311627877]
+mesh = SubResource("CapsuleMesh_dqxiu")
+
+[node name="Node" type="Node" parent="FirstPersonDrifter" unique_id=886485330]
+script = ExtResource("3_2au82")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=760803741]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3548584, -1.4567628, -1.7333374)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="StaticBody3D" unique_id=237832752]
+transform = Transform3D(0.9999447, -0.008733098, 0.005865711, 0.00865999, 0.9998859, 0.012377563, -0.0059731193, -0.012326089, 0.9999062, -0.0019311905, -2.3841858e-07, 0.010302782)
+size = Vector3(12.829834, 0.3779297, 16.719604)
+material = ExtResource("4_aq4fw")
+
+[node name="CSGBakedCollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1800881061]
+shape = SubResource("ConcavePolygonShape3D_myinc")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="." unique_id=2135025108]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3548584, -1.4567628, -1.7333374)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="StaticBody3D2" unique_id=296879231]
+transform = Transform3D(0.9999447, -0.008733098, 0.005865711, 0.00865999, 0.9998859, 0.012377563, -0.0059731193, -0.012326089, 0.9999062, -0.993423, 2.0017624, -1.696799)
+size = Vector3(2.932312, 4.4404297, 1.4926453)
+material = ExtResource("4_aq4fw")
+
+[node name="CSGBakedCollisionShape3D" type="CollisionShape3D" parent="StaticBody3D2" unique_id=536442515]
+transform = Transform3D(0.9999447, -0.008733098, 0.005865711, 0.00865999, 0.9998859, 0.012377563, -0.0059731193, -0.012326089, 0.9999062, -0.993423, 2.0017624, -1.696799)
+shape = SubResource("ConcavePolygonShape3D_ivycn")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=827486819]
+environment = SubResource("Environment_dqxiu")
+camera_attributes = SubResource("CameraAttributesPractical_g2xtj")
+compositor = SubResource("Compositor_utgqc")
+script = ExtResource("5_ivycn")
+shaderMaterials = Array[ShaderMaterial]([ExtResource("4_aq4fw")])
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1149840858]
+transform = Transform3D(1, 0, 0, 0, 0.27281296, 0.96206707, 0, -0.96206707, 0.27281296, 0, 0, 0)
+
+[node name="ZoomController" type="CanvasLayer" parent="." unique_id=847309713 node_paths=PackedStringArray("zoomBox")]
+layer = -1
+script = ExtResource("9_f3qia")
+zoomBox = NodePath("../GUIControl/ZoomBox")
+
+[node name="ZoomRect" type="ColorRect" parent="ZoomController" unique_id=248439064]
+material = SubResource("ShaderMaterial_dqxiu")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+mouse_behavior_recursive = 1
+
+[node name="GUIControl" type="Control" parent="." unique_id=954169592]
+z_index = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="Mouse" type="TextureRect" parent="GUIControl" unique_id=874274425]
+z_index = 6
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 17.0
+offset_top = -4.0
+offset_right = -623.0
+offset_bottom = -140.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.08, 0.08)
+offset_transform_enabled = true
+offset_transform_position = Vector2(-175.325, -100.29)
+mouse_filter = 2
+texture = ExtResource("12_ilduj")
+script = ExtResource("13_s2xbw")
+point = ExtResource("12_ilduj")
+click = ExtResource("14_iw7q2")
+handOpen = ExtResource("15_q8vq6")
+handClosed = ExtResource("16_ctmup")
+paintBursh = ExtResource("17_nm833")
+magHand = ExtResource("17_bg4i3")
+
+[node name="Control" type="Control" parent="GUIControl" unique_id=1393392075]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_right = 8.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 0
+pivot_offset_ratio = Vector2(0.5, 1)
+localize_numeral_system = false
+script = ExtResource("18_ra0u3")
+onscreenPos = Vector2(0, 520)
+offscreenPos = Vector2(0, 648)
+
+[node name="Menu" type="NinePatchRect" parent="GUIControl/Control" unique_id=284046249]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2264.0002
+offset_top = -599.99976
+offset_right = 2263.9993
+offset_bottom = -3.0517578e-05
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(0.2, 0.2)
+pivot_offset_ratio = Vector2(0.5, 1)
+offset_transform_enabled = true
+mouse_filter = 1
+mouse_behavior_recursive = 2
+texture = ExtResource("9_c4vo5")
+region_rect = Rect2(0, 0, 512, 512)
+patch_margin_left = 96
+patch_margin_top = 96
+patch_margin_right = 96
+patch_margin_bottom = 96
+
+[node name="Up" type="TextureButton" parent="GUIControl/Control/Menu" unique_id=577015615 node_paths=PackedStringArray("paintController") groups=["Buttons"]]
+layout_mode = 0
+offset_left = 3000.0024
+offset_top = 79.999756
+offset_right = 3200.0024
+offset_bottom = 279.99976
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture_normal = ExtResource("28_180o4")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("21_v2bil")
+direction = 1
+paintController = NodePath("../PaintButtons")
+
+[node name="Down" type="TextureButton" parent="GUIControl/Control/Menu" unique_id=1993588486 node_paths=PackedStringArray("paintController") groups=["Buttons"]]
+layout_mode = 0
+offset_left = 3000.0024
+offset_top = 319.99976
+offset_right = 3200.0024
+offset_bottom = 519.99976
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture_normal = ExtResource("29_td4qv")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("21_v2bil")
+direction = -1
+paintController = NodePath("../PaintButtons")
+
+[node name="MagButton" type="TextureButton" parent="GUIControl/Control/Menu" unique_id=1541107722 groups=["Buttons"]]
+layout_mode = 0
+offset_left = 160.00244
+offset_top = -0.00030899048
+offset_right = 434.50244
+offset_bottom = 629.0297
+rotation = 2.4618945
+scale = Vector2(0.71, 0.71)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_position = Vector2(125.44, 62.545)
+offset_transform_rotation = -2.3561945
+texture_normal = ExtResource("20_egg54")
+ignore_texture_size = true
+script = ExtResource("21_f3qia")
+
+[node name="PaintButtons" type="Control" parent="GUIControl/Control/Menu" unique_id=1189436319 node_paths=PackedStringArray("colorButtons")]
+anchors_preset = 0
+offset_left = 480.00244
+offset_top = 119.99968
+offset_right = 520.00244
+offset_bottom = 159.99968
+script = ExtResource("25_6mxxd")
+colorButtons = [NodePath("PaintButton1"), NodePath("PaintButton2"), NodePath("PaintButton3"), NodePath("PaintButton4"), NodePath("PaintButton5"), NodePath("PaintButton6"), NodePath("PaintButton7"), NodePath("PaintButton8"), NodePath("PaintButton9"), NodePath("PaintButton10"), NodePath("PaintButton11"), NodePath("PaintButton12"), NodePath("PaintButton13"), NodePath("PaintButton14"), NodePath("PaintButton15")]
+
+[node name="PaintButtonWhite" type="TextureButton" parent="GUIControl/Control/Menu/PaintButtons" unique_id=1174628806 groups=["Buttons"]]
+layout_mode = 1
+offset_left = 20.638657
+offset_top = -56.46939
+offset_right = 224.62364
+offset_bottom = 455.5306
+rotation = -2.9582193
+scale = Vector2(0.781, 0.735)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0.04, 0)
+offset_transform_scale = Vector2(2.5, 1)
+offset_transform_rotation = 2.3998277
+mouse_filter = 1
+texture_normal = ExtResource("10_rc7cs")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("12_q8vq6")
+xValue = 15
+
+[node name="ColorMask" type="TextureRect" parent="GUIControl/Control/Menu/PaintButtons/PaintButtonWhite" unique_id=622046857]
+layout_mode = 1
+offset_right = 203.98502
+offset_bottom = 512.0
+rotation = -3.1415927
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_rotation = 3.1415927
+focus_mode = 2
+texture = ExtResource("11_d1b21")
+expand_mode = 1
+
+[node name="PaintButtonBlack" type="TextureButton" parent="GUIControl/Control/Menu/PaintButtons" unique_id=529360732 groups=["Buttons"]]
+layout_mode = 1
+offset_left = 155.63872
+offset_top = -56.46939
+offset_right = 359.62372
+offset_bottom = 455.5306
+rotation = -2.9582193
+scale = Vector2(0.781, 0.735)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0.04, 0)
+offset_transform_scale = Vector2(2.5, 1)
+offset_transform_rotation = 2.3998277
+mouse_filter = 1
+texture_normal = ExtResource("10_rc7cs")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("12_q8vq6")
+
+[node name="ColorMask" type="TextureRect" parent="GUIControl/Control/Menu/PaintButtons/PaintButtonBlack" unique_id=1804761942]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+offset_right = 203.98502
+offset_bottom = 512.0
+rotation = -3.1415927
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_rotation = 3.1415927
+focus_mode = 2
+texture = ExtResource("11_d1b21")
+expand_mode = 1
+
+[node name="PaintButton1" type="TextureButton" parent="GUIControl/Control/Menu/PaintButtons" unique_id=1153177611 groups=["Buttons"]]
+layout_mode = 1
+offset_left = 395.0
+offset_top = -60.00046
+offset_right = 598.985
+offset_bottom = 451.99954
+rotation = -2.9582193
+scale = Vector2(0.781, 0.735)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0.04, 0)
+offset_transform_scale = Vector2(2.5, 1)
+offset_transform_rotation = 2.3998277
+mouse_filter = 1
+texture_normal = ExtResource("10_rc7cs")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("12_q8vq6")
+yValue = 14
+
+[node name="ColorMask" type="TextureRect" parent="GUIControl/Control/Menu/PaintButtons/PaintButton1" unique_id=1277371288]
+modulate = Color(0.85882354, 0.6313726, 0, 1)
+layout_mode = 1
+offset_right = 203.98502
+offset_bottom = 512.0
+rotation = -3.1415927
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_rotation = 3.1415927
+focus_mode = 2
+texture = ExtResource("11_d1b21")
+expand_mode = 1
+
+[node name="PaintButton2" type="TextureButton" parent="GUIControl/Control/Menu/PaintButtons" unique_id=1271344591 groups=["Buttons"]]
+layout_mode = 1
+offset_left = 530.63873
+offset_top = -54.99985
+offset_right = 734.6237
+offset_bottom = 457.00015
+rotation = -2.9582193
+scale = Vector2(0.781, 0.735)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0.04, 0)
+offset_transform_scale = Vector2(2.5, 1)
+offset_transform_rotation = 2.3998277
+mouse_filter = 1
+texture_normal = ExtResource("10_rc7cs")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("12_q8vq6")
+xValue = 1
+yValue = 14
+
+[node name="ColorMask" type="TextureRect" parent="GUIControl/Control/Menu/PaintButtons/PaintButton2" unique_id=1015144524]
+modulate = Color(0.9843137, 0.54509807, 0, 1)
+layout_mode = 1
+offset_right = 203.98502
+offset_bottom = 512.0
+rotation = -3.1415927
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_rotation = 3.1415927
+focus_mode = 2
+texture = ExtResource("11_d1b21")
+expand_mode = 1
+
+[node name="PaintButton3" type="TextureButton" parent="GUIControl/Control/Menu/PaintButtons" unique_id=752688078 groups=["Buttons"]]
+layout_mode = 1
+offset_left = 665.6387
+offset_top = -54.99985
+offset_right = 869.62366
+offset_bottom = 457.00015
+rotation = -2.9582193
+scale = Vector2(0.781, 0.735)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0.04, 0)
+offset_transform_scale = Vector2(2.5, 1)
+offset_transform_rotation = 2.3998277
+mouse_filter = 1
+texture_normal = ExtResource("10_rc7cs")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("12_q8vq6")
+xValue = 2
+yValue = 14
+
+[node name="ColorMask" type="TextureRect" parent="GUIControl/Control/Menu/PaintButtons/PaintButton3" unique_id=1988965739]
+modulate = Color(1, 0.47058824, 0.12941177, 1)
+layout_mode = 1
+offset_right = 203.98502
+offset_bottom = 512.0
+rotation = -3.1415927
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_rotation = 3.1415927
+focus_mode = 2
+texture = ExtResource("11_d1b21")
+expand_mode = 1
+
+[node name="PaintButton4" type="TextureButton" parent="GUIControl/Control/Menu/PaintButtons" unique_id=1986102561 groups=["Buttons"]]
+layout_mode = 1
+offset_left = 806.27734
+offset_top = -56.469276
+offset_right = 1010.2623
+offset_bottom = 455.53073
+rotation = -2.9582193
+scale = Vector2(0.781, 0.735)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0.04, 0)
+offset_transform_scale = Vector2(2.5, 1)
+offset_transform_rotation = 2.3998277
+mouse_filter = 1
+texture_normal = ExtResource("10_rc7cs")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("12_q8vq6")
+xValue = 3
+yValue = 14
+
+[node name="ColorMask" type="TextureRect" parent="GUIControl/Control/Menu/PaintButtons/PaintButton4" unique_id=703474931]
+modulate = Color(1, 0.42352942, 0.43137255, 1)
+layout_mode = 1
+offset_right = 203.98502
+offset_bottom = 512.0
+rotation = -3.1415927
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_rotation = 3.1415927
+focus_mode = 2
+texture = ExtResource("11_d1b21")
+expand_mode = 1
+
+[node name="PaintButton5" type="TextureButton" parent="GUIControl/Control/Menu/PaintButtons" unique_id=1091261410 groups=["Buttons"]]
+layout_mode = 1
+offset_left = 941.27747
+offset_top = -56.469276
+offset_right = 1145.2625
+offset_bottom = 455.53073
+rotation = -2.9582193
+scale = Vector2(0.781, 0.735)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0.04, 0)
+offset_transform_scale = Vector2(2.5, 1)
+offset_transform_rotation = 2.3998277
+mouse_filter = 1
+texture_normal = ExtResource("10_rc7cs")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("12_q8vq6")
+xValue = 4
+yValue = 14
+
+[node name="ColorMask" type="TextureRect" parent="GUIControl/Control/Menu/PaintButtons/PaintButton5" unique_id=2060653108]
+modulate = Color(1, 0.41568628, 0.6509804, 1)
+layout_mode = 1
+offset_right = 203.98502
+offset_bottom = 512.0
+rotation = -3.1415927
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_rotation = 3.1415927
+focus_mode = 2
+texture = ExtResource("11_d1b21")
+expand_mode = 1
+
+[node name="PaintButton6" type="TextureButton" parent="GUIControl/Control/Menu/PaintButtons" unique_id=352840147 groups=["Buttons"]]
+layout_mode = 1
+offset_left = 1076.2773
+offset_top = -56.469276
+offset_right = 1280.2623
+offset_bottom = 455.53073
+rotation = -2.9582193
+scale = Vector2(0.781, 0.735)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0.04, 0)
+offset_transform_scale = Vector2(2.5, 1)
+offset_transform_rotation = 2.3998277
+mouse_filter = 1
+texture_normal = ExtResource("10_rc7cs")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("12_q8vq6")
+xValue = 5
+yValue = 14
+
+[node name="ColorMask" type="TextureRect" parent="GUIControl/Control/Menu/PaintButtons/PaintButton6" unique_id=344245068]
+modulate = Color(0.96862745, 0.44313726, 0.84313726, 1)
+layout_mode = 1
+offset_right = 203.98502
+offset_bottom = 512.0
+rotation = -3.1415927
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_rotation = 3.1415927
+focus_mode = 2
+texture = ExtResource("11_d1b21")
+expand_mode = 1
+
+[node name="PaintButton7" type="TextureButton" parent="GUIControl/Control/Menu/PaintButtons" unique_id=155714583 groups=["Buttons"]]
+layout_mode = 1
+offset_left = 1216.2775
+offset_top = -54.999863
+offset_right = 1420.2625
+offset_bottom = 457.00012
+rotation = -2.9582193
+scale = Vector2(0.781, 0.735)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0.04, 0)
+offset_transform_scale = Vector2(2.5, 1)
+offset_transform_rotation = 2.3998277
+mouse_filter = 1
+texture_normal = ExtResource("10_rc7cs")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("12_q8vq6")
+xValue = 7
+yValue = 14
+
+[node name="ColorMask" type="TextureRect" parent="GUIControl/Control/Menu/PaintButtons/PaintButton7" unique_id=1385001219]
+modulate = Color(0.69411767, 0.5529412, 1, 1)
+layout_mode = 1
+offset_right = 203.98502
+offset_bottom = 512.0
+rotation = -3.1415927
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_rotation = 3.1415927
+focus_mode = 2
+texture = ExtResource("11_d1b21")
+expand_mode = 1
+
+[node name="PaintButton8" type="TextureButton" parent="GUIControl/Control/Menu/PaintButtons" unique_id=713346092 groups=["Buttons"]]
+layout_mode = 1
+offset_left = 1351.2775
+offset_top = -54.999863
+offset_right = 1555.2625
+offset_bottom = 457.00012
+rotation = -2.9582193
+scale = Vector2(0.781, 0.735)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0.04, 0)
+offset_transform_scale = Vector2(2.5, 1)
+offset_transform_rotation = 2.3998277
+mouse_filter = 1
+texture_normal = ExtResource("10_rc7cs")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("12_q8vq6")
+xValue = 8
+yValue = 14
+
+[node name="ColorMask" type="TextureRect" parent="GUIControl/Control/Menu/PaintButtons/PaintButton8" unique_id=749668090]
+modulate = Color(0.48235294, 0.62352943, 1, 1)
+layout_mode = 1
+offset_right = 203.98502
+offset_bottom = 512.0
+rotation = -3.1415927
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_rotation = 3.1415927
+focus_mode = 2
+texture = ExtResource("11_d1b21")
+expand_mode = 1
+
+[node name="PaintButton9" type="TextureButton" parent="GUIControl/Control/Menu/PaintButtons" unique_id=1457791790 groups=["Buttons"]]
+layout_mode = 1
+offset_left = 1486.2773
+offset_top = -54.999863
+offset_right = 1690.2623
+offset_bottom = 457.00012
+rotation = -2.9582193
+scale = Vector2(0.781, 0.735)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0.04, 0)
+offset_transform_scale = Vector2(2.5, 1)
+offset_transform_rotation = 2.3998277
+mouse_filter = 1
+texture_normal = ExtResource("10_rc7cs")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("12_q8vq6")
+xValue = 9
+yValue = 14
+
+[node name="ColorMask" type="TextureRect" parent="GUIControl/Control/Menu/PaintButtons/PaintButton9" unique_id=1123415019]
+modulate = Color(0, 0.69411767, 1, 1)
+layout_mode = 1
+offset_right = 203.98502
+offset_bottom = 512.0
+rotation = -3.1415927
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_rotation = 3.1415927
+focus_mode = 2
+texture = ExtResource("11_d1b21")
+expand_mode = 1
+
+[node name="PaintButton10" type="TextureButton" parent="GUIControl/Control/Menu/PaintButtons" unique_id=324424437 groups=["Buttons"]]
+layout_mode = 1
+offset_left = 1626.916
+offset_top = -56.469288
+offset_right = 1830.901
+offset_bottom = 455.5307
+rotation = -2.9582193
+scale = Vector2(0.781, 0.735)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0.04, 0)
+offset_transform_scale = Vector2(2.5, 1)
+offset_transform_rotation = 2.3998277
+mouse_filter = 1
+texture_normal = ExtResource("10_rc7cs")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("12_q8vq6")
+xValue = 10
+yValue = 14
+
+[node name="ColorMask" type="TextureRect" parent="GUIControl/Control/Menu/PaintButtons/PaintButton10" unique_id=1348519145]
+modulate = Color(0, 0.75686276, 1, 1)
+layout_mode = 1
+offset_right = 203.98502
+offset_bottom = 512.0
+rotation = -3.1415927
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_rotation = 3.1415927
+focus_mode = 2
+texture = ExtResource("11_d1b21")
+expand_mode = 1
+
+[node name="PaintButton11" type="TextureButton" parent="GUIControl/Control/Menu/PaintButtons" unique_id=133651889 groups=["Buttons"]]
+layout_mode = 1
+offset_left = 1761.9161
+offset_top = -56.469288
+offset_right = 1965.9011
+offset_bottom = 455.5307
+rotation = -2.9582193
+scale = Vector2(0.781, 0.735)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0.04, 0)
+offset_transform_scale = Vector2(2.5, 1)
+offset_transform_rotation = 2.3998277
+mouse_filter = 1
+texture_normal = ExtResource("10_rc7cs")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("12_q8vq6")
+xValue = 11
+yValue = 14
+
+[node name="ColorMask" type="TextureRect" parent="GUIControl/Control/Menu/PaintButtons/PaintButton11" unique_id=1411184936]
+modulate = Color(0, 0.8, 0.88235295, 1)
+layout_mode = 1
+offset_right = 203.98502
+offset_bottom = 512.0
+rotation = -3.1415927
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_rotation = 3.1415927
+focus_mode = 2
+texture = ExtResource("11_d1b21")
+expand_mode = 1
+
+[node name="PaintButton12" type="TextureButton" parent="GUIControl/Control/Menu/PaintButtons" unique_id=1370849441 groups=["Buttons"]]
+layout_mode = 1
+offset_left = 1896.916
+offset_top = -56.469288
+offset_right = 2100.901
+offset_bottom = 455.5307
+rotation = -2.9582193
+scale = Vector2(0.781, 0.735)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0.04, 0)
+offset_transform_scale = Vector2(2.5, 1)
+offset_transform_rotation = 2.3998277
+mouse_filter = 1
+texture_normal = ExtResource("10_rc7cs")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("12_q8vq6")
+xValue = 12
+yValue = 14
+
+[node name="ColorMask" type="TextureRect" parent="GUIControl/Control/Menu/PaintButtons/PaintButton12" unique_id=1197791264]
+modulate = Color(0, 0.81960785, 0.6901961, 1)
+layout_mode = 1
+offset_right = 203.98502
+offset_bottom = 512.0
+rotation = -3.1415927
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_rotation = 3.1415927
+focus_mode = 2
+texture = ExtResource("11_d1b21")
+expand_mode = 1
+
+[node name="PaintButton13" type="TextureButton" parent="GUIControl/Control/Menu/PaintButtons" unique_id=525869845 groups=["Buttons"]]
+layout_mode = 1
+offset_left = 2031.2771
+offset_top = -56.46929
+offset_right = 2235.2622
+offset_bottom = 455.5307
+rotation = -2.9582193
+scale = Vector2(0.781, 0.735)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0.04, 0)
+offset_transform_scale = Vector2(2.5, 1)
+offset_transform_rotation = 2.3998277
+mouse_filter = 1
+texture_normal = ExtResource("10_rc7cs")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("12_q8vq6")
+xValue = 13
+yValue = 14
+
+[node name="ColorMask" type="TextureRect" parent="GUIControl/Control/Menu/PaintButtons/PaintButton13" unique_id=1020272609]
+modulate = Color(0, 0.80784315, 0.4627451, 1)
+layout_mode = 1
+offset_right = 203.98502
+offset_bottom = 512.0
+rotation = -3.1415927
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_rotation = 3.1415927
+focus_mode = 2
+texture = ExtResource("11_d1b21")
+expand_mode = 1
+
+[node name="PaintButton14" type="TextureButton" parent="GUIControl/Control/Menu/PaintButtons" unique_id=1086756375 groups=["Buttons"]]
+layout_mode = 1
+offset_left = 2166.2773
+offset_top = -56.46929
+offset_right = 2370.2622
+offset_bottom = 455.5307
+rotation = -2.9582193
+scale = Vector2(0.781, 0.735)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0.04, 0)
+offset_transform_scale = Vector2(2.5, 1)
+offset_transform_rotation = 2.3998277
+mouse_filter = 1
+texture_normal = ExtResource("10_rc7cs")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("12_q8vq6")
+xValue = 14
+yValue = 14
+
+[node name="ColorMask" type="TextureRect" parent="GUIControl/Control/Menu/PaintButtons/PaintButton14" unique_id=681470443]
+modulate = Color(0.43137255, 0.77254903, 0.16470589, 1)
+layout_mode = 1
+offset_right = 203.98502
+offset_bottom = 512.0
+rotation = -3.1415927
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_rotation = 3.1415927
+focus_mode = 2
+texture = ExtResource("11_d1b21")
+expand_mode = 1
+
+[node name="PaintButton15" type="TextureButton" parent="GUIControl/Control/Menu/PaintButtons" unique_id=2142078844 groups=["Buttons"]]
+layout_mode = 1
+offset_left = 2301.277
+offset_top = -56.46929
+offset_right = 2505.2622
+offset_bottom = 455.5307
+rotation = -2.9582193
+scale = Vector2(0.781, 0.735)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0.04, 0)
+offset_transform_scale = Vector2(2.5, 1)
+offset_transform_rotation = 2.3998277
+mouse_filter = 1
+texture_normal = ExtResource("10_rc7cs")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("12_q8vq6")
+xValue = 15
+yValue = 14
+
+[node name="ColorMask" type="TextureRect" parent="GUIControl/Control/Menu/PaintButtons/PaintButton15" unique_id=1876553676]
+modulate = Color(0.6862745, 0.70980394, 0, 1)
+layout_mode = 1
+offset_right = 203.98502
+offset_bottom = 512.0
+rotation = -3.1415927
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_rotation = 3.1415927
+focus_mode = 2
+texture = ExtResource("11_d1b21")
+expand_mode = 1
+
+[node name="BrushButtons" type="Control" parent="GUIControl/Control/Menu" unique_id=1128868891]
+z_as_relative = false
+anchors_preset = 0
+offset_left = 3480.0024
+offset_top = 79.99969
+offset_right = 3520.0024
+offset_bottom = 119.99969
+
+[node name="BrushButton" type="TextureButton" parent="GUIControl/Control/Menu/BrushButtons" unique_id=50648730 groups=["Buttons"]]
+z_index = 2
+z_as_relative = false
+layout_mode = 0
+offset_left = 1720.0
+offset_top = -80.00046
+offset_right = 2098.04
+offset_bottom = 549.02954
+rotation = -0.47595632
+scale = Vector2(0.765, 0.765)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_position = Vector2(-8.59, 1.96)
+offset_transform_rotation = 0.7853982
+texture_normal = ExtResource("22_bg4i3")
+ignore_texture_size = true
+script = ExtResource("23_ra0u3")
+brushTexture = ExtResource("24_185a3")
+
+[node name="TextureRect" type="TextureRect" parent="GUIControl/Control/Menu/BrushButtons/BrushButton" unique_id=1201097645]
+z_index = -1
+layout_mode = 0
+offset_left = -21.915585
+offset_top = 82.64673
+offset_right = 106.08441
+offset_bottom = 210.64673
+scale = Vector2(2.145, 2.145)
+offset_transform_enabled = true
+offset_transform_position = Vector2(-19.5, 31.85)
+offset_transform_rotation = 1.5707964
+texture = ExtResource("24_185a3")
+expand_mode = 2
+
+[node name="BrushButton2" type="TextureButton" parent="GUIControl/Control/Menu/BrushButtons" unique_id=249790443 groups=["Buttons"]]
+z_index = 2
+z_as_relative = false
+layout_mode = 0
+offset_left = 1440.0
+offset_top = -80.00046
+offset_right = 1818.04
+offset_bottom = 549.02954
+rotation = -0.47595632
+scale = Vector2(0.765, 0.765)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_position = Vector2(-8.59, 1.96)
+offset_transform_rotation = 0.7853982
+texture_normal = ExtResource("22_bg4i3")
+ignore_texture_size = true
+script = ExtResource("23_ra0u3")
+brushTexture = ExtResource("32_5f4kg")
+
+[node name="TextureRect" type="TextureRect" parent="GUIControl/Control/Menu/BrushButtons/BrushButton2" unique_id=1991246377]
+z_index = -1
+layout_mode = 0
+offset_left = -21.915585
+offset_top = 82.64673
+offset_right = 106.08441
+offset_bottom = 210.64673
+scale = Vector2(2.145, 2.145)
+offset_transform_enabled = true
+offset_transform_position = Vector2(-19.5, 31.85)
+offset_transform_rotation = 1.5707964
+texture = ExtResource("24_185a3")
+expand_mode = 2
+
+[node name="BrushButton3" type="TextureButton" parent="GUIControl/Control/Menu/BrushButtons" unique_id=2062914175 groups=["Buttons"]]
+z_index = 2
+z_as_relative = false
+layout_mode = 0
+offset_left = 1159.9995
+offset_top = -80.00021
+offset_right = 1538.0396
+offset_bottom = 549.0298
+rotation = -0.47595632
+scale = Vector2(0.765, 0.765)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_position = Vector2(-8.59, 1.96)
+offset_transform_rotation = 0.7853982
+texture_normal = ExtResource("22_bg4i3")
+ignore_texture_size = true
+script = ExtResource("23_ra0u3")
+brushTexture = ExtResource("33_4lu35")
+
+[node name="TextureRect" type="TextureRect" parent="GUIControl/Control/Menu/BrushButtons/BrushButton3" unique_id=157484849]
+z_index = -1
+layout_mode = 0
+offset_left = -21.915585
+offset_top = 82.64673
+offset_right = 106.08441
+offset_bottom = 210.64673
+scale = Vector2(2.145, 2.145)
+offset_transform_enabled = true
+offset_transform_position = Vector2(-19.5, 31.85)
+offset_transform_rotation = 1.5707964
+texture = ExtResource("24_185a3")
+expand_mode = 2
+
+[node name="BrushButton4" type="TextureButton" parent="GUIControl/Control/Menu/BrushButtons" unique_id=1093919417 groups=["Buttons"]]
+z_index = 2
+z_as_relative = false
+layout_mode = 0
+offset_left = 880.0
+offset_top = -80.00021
+offset_right = 1258.04
+offset_bottom = 549.0298
+rotation = -0.47595632
+scale = Vector2(0.765, 0.765)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_position = Vector2(-8.59, 1.96)
+offset_transform_rotation = 0.7853982
+texture_normal = ExtResource("22_bg4i3")
+ignore_texture_size = true
+script = ExtResource("23_ra0u3")
+brushTexture = ExtResource("34_2n3dp")
+
+[node name="TextureRect" type="TextureRect" parent="GUIControl/Control/Menu/BrushButtons/BrushButton4" unique_id=385417244]
+z_index = -1
+layout_mode = 0
+offset_left = -21.915585
+offset_top = 82.64673
+offset_right = 106.08441
+offset_bottom = 210.64673
+scale = Vector2(2.145, 2.145)
+offset_transform_enabled = true
+offset_transform_position = Vector2(-19.5, 31.85)
+offset_transform_rotation = 1.5707964
+texture = ExtResource("24_185a3")
+expand_mode = 2
+
+[node name="BrushButton5" type="TextureButton" parent="GUIControl/Control/Menu/BrushButtons" unique_id=2012267897 groups=["Buttons"]]
+z_index = 2
+z_as_relative = false
+layout_mode = 0
+offset_left = 600.0002
+offset_top = -80.00049
+offset_right = 978.04047
+offset_bottom = 549.02954
+rotation = -0.47595632
+scale = Vector2(0.765, 0.765)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_position = Vector2(-8.59, 1.96)
+offset_transform_rotation = 0.7853982
+texture_normal = ExtResource("22_bg4i3")
+ignore_texture_size = true
+script = ExtResource("23_ra0u3")
+brushTexture = ExtResource("35_0f54c")
+
+[node name="TextureRect" type="TextureRect" parent="GUIControl/Control/Menu/BrushButtons/BrushButton5" unique_id=1223726582]
+z_index = -1
+layout_mode = 0
+offset_left = -21.915585
+offset_top = 82.64673
+offset_right = 106.08441
+offset_bottom = 210.64673
+scale = Vector2(2.145, 2.145)
+offset_transform_enabled = true
+offset_transform_position = Vector2(-19.5, 31.85)
+offset_transform_rotation = 1.5707964
+texture = ExtResource("24_185a3")
+expand_mode = 2
+
+[node name="BrushButton6" type="TextureButton" parent="GUIControl/Control/Menu/BrushButtons" unique_id=762553651 groups=["Buttons"]]
+z_index = 2
+z_as_relative = false
+layout_mode = 0
+offset_left = 319.99988
+offset_top = -80.00055
+offset_right = 698.0404
+offset_bottom = 549.0295
+rotation = -0.47595632
+scale = Vector2(0.765, 0.765)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_position = Vector2(-8.59, 1.96)
+offset_transform_rotation = 0.7853982
+texture_normal = ExtResource("22_bg4i3")
+ignore_texture_size = true
+script = ExtResource("23_ra0u3")
+brushTexture = ExtResource("32_5f4kg")
+
+[node name="TextureRect" type="TextureRect" parent="GUIControl/Control/Menu/BrushButtons/BrushButton6" unique_id=1438423769]
+z_index = -1
+layout_mode = 0
+offset_left = -21.915585
+offset_top = 82.64673
+offset_right = 106.08441
+offset_bottom = 210.64673
+scale = Vector2(2.145, 2.145)
+offset_transform_enabled = true
+offset_transform_position = Vector2(-19.5, 31.85)
+offset_transform_rotation = 1.5707964
+texture = ExtResource("24_185a3")
+expand_mode = 2
+
+[node name="BrushButton7" type="TextureButton" parent="GUIControl/Control/Menu/BrushButtons" unique_id=1676452221 groups=["Buttons"]]
+z_index = 2
+z_as_relative = false
+layout_mode = 0
+offset_left = 39.999893
+offset_top = -80.000305
+offset_right = 418.0404
+offset_bottom = 549.0297
+rotation = -0.47595632
+scale = Vector2(0.765, 0.765)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_position = Vector2(-8.59, 1.96)
+offset_transform_rotation = 0.7853982
+texture_normal = ExtResource("22_bg4i3")
+ignore_texture_size = true
+script = ExtResource("23_ra0u3")
+brushTexture = ExtResource("36_ifirh")
+
+[node name="TextureRect" type="TextureRect" parent="GUIControl/Control/Menu/BrushButtons/BrushButton7" unique_id=238325547]
+z_index = -1
+layout_mode = 0
+offset_left = -21.915585
+offset_top = 82.64673
+offset_right = 106.08441
+offset_bottom = 210.64673
+scale = Vector2(2.145, 2.145)
+offset_transform_enabled = true
+offset_transform_position = Vector2(-19.5, 31.85)
+offset_transform_rotation = 1.5707964
+texture = ExtResource("24_185a3")
+expand_mode = 2
+
+[node name="BrushButton8" type="TextureButton" parent="GUIControl/Control/Menu/BrushButtons" unique_id=1817714968 groups=["Buttons"]]
+z_index = 2
+z_as_relative = false
+layout_mode = 0
+offset_left = -240.0001
+offset_top = -79.999985
+offset_right = 138.04042
+offset_bottom = 549.03
+rotation = -0.47595632
+scale = Vector2(0.765, 0.765)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_position = Vector2(-8.59, 1.96)
+offset_transform_rotation = 0.7853982
+texture_normal = ExtResource("22_bg4i3")
+ignore_texture_size = true
+script = ExtResource("23_ra0u3")
+brushTexture = ExtResource("37_r51hy")
+
+[node name="TextureRect" type="TextureRect" parent="GUIControl/Control/Menu/BrushButtons/BrushButton8" unique_id=461020540]
+z_index = -1
+layout_mode = 0
+offset_left = -21.915585
+offset_top = 82.64673
+offset_right = 106.08441
+offset_bottom = 210.64673
+scale = Vector2(2.145, 2.145)
+offset_transform_enabled = true
+offset_transform_position = Vector2(-19.5, 31.85)
+offset_transform_rotation = 1.5707964
+texture = ExtResource("24_185a3")
+expand_mode = 2
+
+[node name="BrushMenu" type="NinePatchRect" parent="GUIControl/Control" unique_id=51231308]
+visible = false
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 400.00098
+offset_top = -1440.0
+offset_right = 487.99854
+offset_bottom = -120.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(0.2, 0.2)
+pivot_offset_ratio = Vector2(0.5, 1)
+offset_transform_enabled = true
+mouse_filter = 1
+mouse_behavior_recursive = 2
+texture = ExtResource("9_c4vo5")
+region_rect = Rect2(0, 0, 512, 512)
+patch_margin_left = 96
+patch_margin_top = 96
+patch_margin_right = 96
+patch_margin_bottom = 96
+
+[node name="ZoomBox" type="ReferenceRect" parent="GUIControl" unique_id=908878396]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.5
+anchor_bottom = 0.5
+pivot_offset = Vector2(0.5, 0)
+mouse_filter = 2
+border_color = Color(0.20784314, 0.20784314, 0.20784314, 0.30588236)
+border_width = 4.0
+editor_only = false
+
+[node name="Control" type="Control" parent="." unique_id=306648657]
+layout_mode = 3
+anchor_right = 1.0
+anchor_bottom = 0.98800004
+offset_bottom = -0.22399902
+mouse_filter = 2
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Control" unique_id=47342799]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 63.999996
+offset_top = 63.999996
+offset_right = 4031.9995
+offset_bottom = 1983.9998
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.2, 0.2)
+offset_transform_enabled = true
+texture = ExtResource("9_c4vo5")
+region_rect = Rect2(0, 0, 512, 512)
+patch_margin_left = 96
+patch_margin_top = 96
+patch_margin_right = 96
+patch_margin_bottom = 96
+
+[node name="Sever" type="Control" parent="Control" unique_id=1556861510 node_paths=PackedStringArray("line", "connect", "create", "tex")]
+anchors_preset = 0
+offset_left = 464.0
+offset_top = 256.0
+offset_right = 680.0
+offset_bottom = 320.0
+script = ExtResource("38_2n3dp")
+line = NodePath("ServerName/Line")
+connect = NodePath("Connect")
+create = NodePath("Create")
+tex = NodePath("TextureRect")
+
+[node name="ServerName" type="NinePatchRect" parent="Control/Sever" unique_id=1215362868 groups=["Buttons"]]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1944.0005
+offset_bottom = 256.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.1, 0.1)
+offset_transform_enabled = true
+texture = ExtResource("38_4lu35")
+region_rect = Rect2(0, 0, 512, 512)
+patch_margin_left = 96
+patch_margin_top = 96
+patch_margin_right = 96
+patch_margin_bottom = 96
+
+[node name="Line" type="LineEdit" parent="Control/Sever/ServerName" unique_id=94827193 groups=["Buttons"]]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 80.0
+offset_right = 2080.0
+offset_bottom = 240.0
+mouse_filter = 1
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_placeholder_color = Color(0.2702215, 0.27022213, 0.27022165, 0.6)
+theme_override_font_sizes/font_size = 100
+placeholder_text = "Server Name"
+flat = true
+
+[node name="Label" type="Label" parent="Control/Sever/ServerName" unique_id=1987268440]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 80.0
+offset_right = 400.0
+offset_bottom = 240.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 100
+text = "Name:"
+vertical_alignment = 1
+
+[node name="Connect" type="Button" parent="Control/Sever" unique_id=1645786176 groups=["Buttons"]]
+z_index = 2
+layout_mode = 0
+offset_left = 112.0
+offset_top = 32.0
+offset_right = 216.0
+offset_bottom = 63.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Connect"
+flat = true
+
+[node name="NinePatchRect2" type="NinePatchRect" parent="Control/Sever/Connect" unique_id=709421143]
+z_index = 1
+z_as_relative = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 1.5258789e-05
+offset_right = 936.0
+offset_bottom = 289.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.1, 0.1)
+offset_transform_enabled = true
+texture = ExtResource("38_4lu35")
+region_rect = Rect2(0, 0, 512, 512)
+patch_margin_left = 96
+patch_margin_top = 96
+patch_margin_right = 96
+patch_margin_bottom = 96
+
+[node name="Create" type="Button" parent="Control/Sever" unique_id=949733942 groups=["Buttons"]]
+z_index = 2
+layout_mode = 0
+offset_top = 32.0
+offset_right = 112.0
+offset_bottom = 63.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Create"
+flat = true
+
+[node name="NinePatchRect2" type="NinePatchRect" parent="Control/Sever/Create" unique_id=1597590218]
+z_index = 1
+z_as_relative = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 1.5258789e-05
+offset_right = 1007.9999
+offset_bottom = 289.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.1, 0.1)
+offset_transform_enabled = true
+texture = ExtResource("38_4lu35")
+region_rect = Rect2(0, 0, 512, 512)
+patch_margin_left = 96
+patch_margin_top = 96
+patch_margin_right = 96
+patch_margin_bottom = 96
+
+[node name="TextureRect" type="TextureRect" parent="Control/Sever" unique_id=273356334]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 96.0
+offset_right = 176.0
+offset_bottom = 176.0
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1617689330]
+replication_config = SubResource("SceneReplicationConfig_0f54c")
+
+[node name="MultiplayerNode" parent="MultiplayerSynchronizer" unique_id=1816410969 instance=ExtResource("1_0f54c")]
+transform = Transform3D(0.70976675, 0, 0.7044368, 0, 1, 0, -0.7044368, 0, 0.70976675, -1.3842102, 0, 2.0988717)

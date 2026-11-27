@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://b1dcxxb1bsf6s"
+path="res://.godot/imported/GLSLTemplate.glsl-d1256387da29f1229b9376749821df05.res"
+
+[deps]
+
+source_file="res://Compositor/GLSLTemplate.glsl"
+dest_files=["res://.godot/imported/GLSLTemplate.glsl-d1256387da29f1229b9376749821df05.res"]
+
+[params]
+
