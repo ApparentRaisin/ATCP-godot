@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://cse3yvv5woq54"]
 
-[ext_resource type="PackedScene" uid="uid://dx7rth8k7ki4h" path="res://multiplayer_node.tscn" id="1_0f54c"]
 [ext_resource type="Script" uid="uid://bb7m8sfksse8g" path="res://FirstPersonDrifter/FirstPersonDrifter.cs" id="1_myinc"]
 [ext_resource type="Script" uid="uid://koxf4tgq43q4" path="res://CameraData.cs" id="2_njov2"]
 [ext_resource type="Script" uid="uid://cbvok1mby176p" path="res://PlayerData.cs" id="3_2au82"]
@@ -40,6 +39,8 @@
 [ext_resource type="Texture2D" uid="uid://caijg54gkq5ar" path="res://BrushTextures/circle.png" id="37_r51hy"]
 [ext_resource type="Script" uid="uid://blpv18nxn1rv5" path="res://SeverUI.cs" id="38_2n3dp"]
 [ext_resource type="Texture2D" uid="uid://cwawkjvjbpjkl" path="res://UI/BoxButton.png" id="38_4lu35"]
+[ext_resource type="Script" uid="uid://bbkvu4kwtndu7" path="res://SpawnController.cs" id="40_ifirh"]
+[ext_resource type="PackedScene" uid="uid://dpxonwqq870ba" path="res://MultiplayerController.tscn" id="41_ifirh"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_dqxiu"]
 
@@ -95,11 +96,6 @@ shader_parameter/_MousePosition = Vector2(0, 0)
 shader_parameter/_BrushSize = 0.0
 shader_parameter/_Painting = 0.0
 
-[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_0f54c"]
-properties/0/path = NodePath("../../FirstPersonDrifter:position")
-properties/0/spawn = true
-properties/0/replication_mode = 1
-
 [node name="Test" type="Node3D" unique_id=216118563]
 
 [node name="DepthCapture" type="SubViewport" parent="." unique_id=125081292]
@@ -151,10 +147,13 @@ remote_path = NodePath("../../../DepthCapture/DepthCamera")
 shape = SubResource("CapsuleShape3D_dqxiu")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="FirstPersonDrifter" unique_id=1311627877]
+visible = false
 mesh = SubResource("CapsuleMesh_dqxiu")
 
 [node name="Node" type="Node" parent="FirstPersonDrifter" unique_id=886485330]
 script = ExtResource("3_2au82")
+
+[node name="RemoteTransform3D" type="RemoteTransform3D" parent="FirstPersonDrifter" unique_id=933764717]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=760803741]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3548584, -1.4567628, -1.7333374)
@@ -331,7 +330,7 @@ offset_top = 119.99968
 offset_right = 520.00244
 offset_bottom = 159.99968
 script = ExtResource("25_6mxxd")
-colorButtons = [NodePath("PaintButton1"), NodePath("PaintButton2"), NodePath("PaintButton3"), NodePath("PaintButton4"), NodePath("PaintButton5"), NodePath("PaintButton6"), NodePath("PaintButton7"), NodePath("PaintButton8"), NodePath("PaintButton9"), NodePath("PaintButton10"), NodePath("PaintButton11"), NodePath("PaintButton12"), NodePath("PaintButton13"), NodePath("PaintButton14"), NodePath("PaintButton15")]
+colorButtons = []
 
 [node name="PaintButtonWhite" type="TextureButton" parent="GUIControl/Control/Menu/PaintButtons" unique_id=1174628806 groups=["Buttons"]]
 layout_mode = 1
@@ -1365,8 +1364,9 @@ offset_top = 96.0
 offset_right = 176.0
 offset_bottom = 176.0
 
-[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1617689330]
-replication_config = SubResource("SceneReplicationConfig_0f54c")
-
-[node name="MultiplayerNode" parent="MultiplayerSynchronizer" unique_id=1816410969 instance=ExtResource("1_0f54c")]
-transform = Transform3D(0.70976675, 0, 0.7044368, 0, 1, 0, -0.7044368, 0, 0.70976675, -1.3842102, 0, 2.0988717)
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=1412645487 node_paths=PackedStringArray("player")]
+_spawnable_scenes = PackedStringArray("res://multiplayer_node.tscn")
+spawn_path = NodePath("..")
+script = ExtResource("40_ifirh")
+multi = ExtResource("41_ifirh")
+player = NodePath("../FirstPersonDrifter/RemoteTransform3D")
