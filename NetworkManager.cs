@@ -5,11 +5,18 @@ using System.Collections.Generic;
 public partial class NetworkManager : Node
 {
 	public static NetworkManager instance;
+
+	PackedScene multiplayerNode;
 	public override void _Ready()
 	{
 		instance = this;
 		Multiplayer.PeerConnected += OnPeerConnected;
+		multiplayerNode = GD.Load<PackedScene>("res://MultiplayerController.tscn");
 	}
+
+	Dictionary<int, MultiplayerNode> players = new Dictionary<int, MultiplayerNode>();
+
+	public static bool isConnected = true;
 
 	void OnPeerConnected(long id)
 	{
@@ -22,8 +29,17 @@ public partial class NetworkManager : Node
 				RpcId(id, MethodName.SendImage_authority, [PaintingController.instance.pngImages[i], i]);
 			}
 
-			RpcId(id, MethodName.FinishingSendImages_authority, null);    
-		}      
+			RpcId(id, MethodName.FinishingSendImages_authority, null);
+
+			Node newMultiplayer = multiplayerNode.Instantiate();
+			GetTree().CurrentScene.AddChild(newMultiplayer, true);
+			players.Add((int)id, newMultiplayer as MultiplayerNode);
+		}
+		
+		if(id == 1)
+		{
+			isConnected = true;
+		}
 	}
 
 	public void SendDrawingImage(Image tex, int refrence)
@@ -96,17 +112,40 @@ public partial class NetworkManager : Node
 		Rpc(MethodName.StartRecieveImage_authority, null);
 	}
 
+	[Rpc(MultiplayerApi.RpcMode.AnyPeer, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
+	void UpdatePlayerPosition_client(int player, Vector3 newPosition)
+	{
+		players[player].UpdatePosition(newPosition);
+	}
+
+	public void UpdatePosition(Vector3 newPosition)
+	{
+		if (Multiplayer.IsServer())
+		{
+			players[0].UpdatePosition(newPosition);
+		}
+		else
+		{
+			RpcId(0,MethodName.UpdatePlayerPosition_client, [Multiplayer.GetUniqueId(), newPosition]);
+		}
+		
+	}
+
 	[Signal] public delegate void OnServerStartEventHandler();
 	public string StartServer()
 	{
 		var server = GDExtensionBindgen.IrohServer.Start();
 		Multiplayer.MultiplayerPeer = server;
+		Node newMultiplayer = multiplayerNode.Instantiate();
+		GetTree().CurrentScene.AddChild(newMultiplayer);
+		players.Add(0, newMultiplayer as MultiplayerNode);
 		EmitSignal("OnServerStart", null);
 		return server.ConnectionString();
 	}
 
 	public void ConnectToServer(string connectionString)
 	{
+		isConnected = false;
 		GDExtensionBindgen.IrohClient client = GDExtensionBindgen.IrohClient.NetworkConnect(connectionString);
 		Multiplayer.MultiplayerPeer = client;
 		Multiplayer.ConnectionFailed += () => GD.Print("Connection Error: ", client.ConnectionError());

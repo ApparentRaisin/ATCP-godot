@@ -9,7 +9,7 @@ public partial class PaintingController : Node
 	public static PaintingController instance;
 	CameraDataStruct[] activeCameraData = new CameraDataStruct[8];
 
-	public ShaderMaterial[] paintingMaterials;
+	public List<ShaderMaterial> paintingMaterials = new List<ShaderMaterial>();
 
 	int currentCamera = 0, currentDrawingRef = -1;
 
@@ -190,7 +190,7 @@ public partial class PaintingController : Node
 		Rect2I screenRect = new Rect2I(new Vector2I(0,0), new Vector2I(960,540));
 		drawingBackBuffer.BlitRect(screenRect, currentDrawingTexture, null, 0, copyMaterial);
 		Image img = currentDrawingTexture.GetImage();
-		EncodePng(img, activeProjections[0],activeTransform[0]);
+		EncodePng(img, activeProjections[0],activeTransform[0], currentDrawingRef);
 		NetworkManager.instance.SendDrawingImage(img, currentDrawingRef);
 	}
 
@@ -221,6 +221,12 @@ public partial class PaintingController : Node
 			mat.SetShaderParameter("_CurrentDrawingTexture", currentDrawingTexture);
 		}
 
+		GD.Print(activeAnimatedTransform.Count);
+		for(int i = 0; i < activeAnimatedTransform.Count; i++)
+		{
+			animatedTransforms[(currentCamera*80) + i] = activeAnimatedTransform[i].CollectTransform();
+		}
+
 		currentCamera++;
 
 		UpdateMaterials();
@@ -239,21 +245,28 @@ public partial class PaintingController : Node
 		SendCameraDataToShader("_CameraData", true);
 
 		Image img = currentDrawingTexture.GetImage();
-		EncodePng(img, activeProjections[0],activeTransform[0]);
+		EncodePng(img, activeProjections[0],activeTransform[0], currentDrawingRef);
 
 		NetworkManager.instance.SendDrawingImage(img, currentDrawingRef);
 	}
-
 	Projection[] projections = new Projection[128];
 	Transform3D[] transforms = new Transform3D[128];
+	public Transform3D[] animatedTransforms = new Transform3D[80 * 128];
 	Array<Projection> activeProjections = new Array<Projection>();
 	Array<Transform3D> activeTransform = new Array<Transform3D>();
+	Array<AnimatedNode> activeAnimatedTransform = new Array<AnimatedNode>();
+
+	public void SetAnimatedTransArray(Array<AnimatedNode> currentAnimated)
+	{
+		activeAnimatedTransform = currentAnimated;
+	}
 	public void SendCameraDataToShader(string shaderVariable, bool useActiveTextures)
 	{
 		foreach(ShaderMaterial mat in paintingMaterials)
 		{
 			mat.SetShaderParameter(shaderVariable + "_Transform", useActiveTextures? activeTransform : new Array<Transform3D>(transforms));
 			mat.SetShaderParameter(shaderVariable + "_Projection", useActiveTextures? activeProjections : new Array<Projection>(projections));
+			
 		}
 	}
 	public void SaveCameraData(int player)
@@ -272,7 +285,7 @@ public partial class PaintingController : Node
 		SendCameraDataToShader("_TextureData", false);
 		Image currentDrawingImage = currentDrawingTexture.GetImage();
 
-		EncodePng(currentDrawingImage, tempProjection, tempTrans);
+		EncodePng(currentDrawingImage, tempProjection, tempTrans, currentDrawingRef);
 
 		SaveImage(currentDrawingImage);//.SavePng(currentDirectory.GetCurrentDir() + "/"+ (GetTree().CurrentScene.Name) + "_" + currentCamera + ".png");
 		NetworkManager.instance.SendDrawingImage(currentDrawingImage, currentDrawingRef);
@@ -302,9 +315,7 @@ public partial class PaintingController : Node
 		toSave.SavePng(currentDirectory.GetCurrentDir() + "/"+ (GetTree().CurrentScene.Name) + "_" + imageRef + ".png");
 		pngImages.Add(toSave.SavePngToBuffer());
 	}
-
 	DirAccess currentDirectory;
-	
 	public List<byte[]> pngImages = new List<byte[]>();
 	public void LoadImages()
 	{	
@@ -323,11 +334,18 @@ public partial class PaintingController : Node
 	}
 	public void UpdateMaterials()
 	{
+		GD.Print(animatedTransforms.Length);
 		foreach(ShaderMaterial mat in paintingMaterials)
 		{
 			mat.SetShaderParameter("_CameraTextureArray", currentSceneTextures);
 			mat.SetShaderParameter("_TexCount", currentCamera);
 			mat.SetShaderParameter("_CurrentTextureRefrence", currentDrawingRef);
+		}
+
+		//Update all animated objects here
+		for(int i = 0; i < activeAnimatedTransform.Count; i++)
+		{
+			activeAnimatedTransform[i].SetTransforms();
 		}
 	}
 	Color EncodeFloatRGBA(float v)
@@ -351,7 +369,7 @@ public partial class PaintingController : Node
     	float v = (ex << 24) + (ey << 16) + (ez << 8) + ew;
     	return v / (256.0f * 256.0f * 256.0f * 256.0f);
 	}
-	void EncodePng(Image tex, Projection camera, Transform3D transform)
+	void EncodePng(Image tex, Projection camera, Transform3D transform, int imageRef)
 	{
 		tex.SetPixel(0,0,EncodeFloatRGBA((camera.X.X+100f) /200f));
 		tex.SetPixel(0,1,EncodeFloatRGBA((camera.X.Y+100f) /200f));
@@ -382,7 +400,46 @@ public partial class PaintingController : Node
 		tex.SetPixel(1,9 ,EncodeFloatRGBA((transform.Origin.X+100f)/200f));
 		tex.SetPixel(1,10,EncodeFloatRGBA((transform.Origin.Y+100f)/200f));
 		tex.SetPixel(1,11,EncodeFloatRGBA((transform.Origin.Z+100f)/200f));
-		
+
+		GD.Print(animatedTransforms[(imageRef) * 80].Basis);
+		for(int i = 0; i < 80; i++)
+		{
+			EncodeTransform((imageRef) * 80 + i, tex);
+		}
+	}
+	void EncodeTransform(int transRef, Image tex)
+	{
+		int c = transRef - (currentDrawingRef * 80);
+		tex.SetPixel(c*12,		tex.GetHeight()-1,EncodeFloatRGBA((animatedTransforms[transRef].Basis.Row0.X+100f)/200f));
+		tex.SetPixel(c*12+1,	tex.GetHeight()-1,EncodeFloatRGBA((animatedTransforms[transRef].Basis.Row0.Y+100f)/200f));
+		tex.SetPixel(c*12+2,	tex.GetHeight()-1,EncodeFloatRGBA((animatedTransforms[transRef].Basis.Row0.Z+100f)/200f));
+		tex.SetPixel(c*12+3,	tex.GetHeight()-1,EncodeFloatRGBA((animatedTransforms[transRef].Basis.Row1.X+100f)/200f));
+		tex.SetPixel(c*12+4,	tex.GetHeight()-1,EncodeFloatRGBA((animatedTransforms[transRef].Basis.Row1.Y+100f)/200f));
+		tex.SetPixel(c*12+5,	tex.GetHeight()-1,EncodeFloatRGBA((animatedTransforms[transRef].Basis.Row1.Z+100f)/200f));
+		tex.SetPixel(c*12+6,	tex.GetHeight()-1,EncodeFloatRGBA((animatedTransforms[transRef].Basis.Row2.X+100f)/200f));
+		tex.SetPixel(c*12+7,	tex.GetHeight()-1,EncodeFloatRGBA((animatedTransforms[transRef].Basis.Row2.Y+100f)/200f));
+		tex.SetPixel(c*12+8,	tex.GetHeight()-1,EncodeFloatRGBA((animatedTransforms[transRef].Basis.Row2.Z+100f)/200f));
+		tex.SetPixel(c*12+9,	tex.GetHeight()-1,EncodeFloatRGBA((animatedTransforms[transRef].Origin.X+100f)/200f));
+		tex.SetPixel(c*12+10,	tex.GetHeight()-1,EncodeFloatRGBA((animatedTransforms[transRef].Origin.Y+100f)/200f));
+		tex.SetPixel(c*12+11,	tex.GetHeight()-1,EncodeFloatRGBA((animatedTransforms[transRef].Origin.Z+100f)/200f));
+	}
+	Transform3D DecodeTransform(Image tex, int transRef)
+	{
+		Transform3D tempTrans = new Transform3D();
+		int c = transRef;
+		tempTrans.Basis.Row0.X = (DecodeFloatRGBA(	tex.GetPixel(c*12,		tex.GetHeight()-1)) * 200f) - 100f;
+		tempTrans.Basis.Row0.Y = (DecodeFloatRGBA(	tex.GetPixel(c*12+1,	tex.GetHeight()-1)) * 200f) - 100f;
+		tempTrans.Basis.Row0.Z = (DecodeFloatRGBA(	tex.GetPixel(c*12+2,	tex.GetHeight()-1)) * 200f) - 100f;
+		tempTrans.Basis.Row1.X = (DecodeFloatRGBA(	tex.GetPixel(c*12+3,	tex.GetHeight()-1)) * 200f) - 100f;
+		tempTrans.Basis.Row1.Y = (DecodeFloatRGBA(	tex.GetPixel(c*12+4,	tex.GetHeight()-1)) * 200f) - 100f;
+		tempTrans.Basis.Row1.Z = (DecodeFloatRGBA(	tex.GetPixel(c*12+5,	tex.GetHeight()-1)) * 200f) - 100f;
+		tempTrans.Basis.Row2.X = (DecodeFloatRGBA(	tex.GetPixel(c*12+6,	tex.GetHeight()-1)) * 200f) - 100f;
+		tempTrans.Basis.Row2.Y = (DecodeFloatRGBA(	tex.GetPixel(c*12+7,	tex.GetHeight()-1)) * 200f) - 100f;
+		tempTrans.Basis.Row2.Z = (DecodeFloatRGBA(	tex.GetPixel(c*12+8,	tex.GetHeight()-1)) * 200f) - 100f;
+		tempTrans.Origin.X = (DecodeFloatRGBA(		tex.GetPixel(c*12+9,	tex.GetHeight()-1))	* 200f) - 100f;
+		tempTrans.Origin.Y = (DecodeFloatRGBA(		tex.GetPixel(c*12+10,	tex.GetHeight()-1))	* 200f) - 100f;
+		tempTrans.Origin.Z = (DecodeFloatRGBA(		tex.GetPixel(c*12+11,	tex.GetHeight()-1))	* 200f) - 100f;
+		return tempTrans;
 	}
 	public void DecodePng(Image tex)
 	{
@@ -419,10 +476,14 @@ public partial class PaintingController : Node
 		tempTrans.Origin.Y = (DecodeFloatRGBA(tex.GetPixel(1,10))	 * 200f) - 100f;
 		tempTrans.Origin.Z = (DecodeFloatRGBA(tex.GetPixel(1,11))	 * 200f) - 100f;
 
-		
 		projections[currentCamera] = (tempProjection);
 		
 		transforms[currentCamera] = (tempTrans);
+		GD.Print(DecodeTransform(tex,1).Basis);
+		for(int i = 0; i < 80; i++)
+		{
+			animatedTransforms[(currentCamera * 80) + i] = DecodeTransform(tex,i);
+		}
 		currentSceneTextures.UpdateLayer(tex, currentCamera);
 		currentCamera++;
 	}
@@ -470,6 +531,11 @@ public partial class PaintingController : Node
 		if(currentCamera <= textRef)
 		{
 			currentCamera = textRef+1;
+		}
+
+		for(int i = 0; i < 80; i++)
+		{
+			//animatedTransforms[(currentCamera * 80) + i] = DecodeTransform(tex,i);
 		}
 		GD.Print("current count " + currentCamera);
 		SendCameraDataToShader("_TextureData", false);

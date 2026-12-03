@@ -32,6 +32,9 @@ public partial class FirstPersonDrifter : CharacterBody3D
 	
 	public override void _PhysicsProcess(double delta)
 	{
+		if(!NetworkManager.isConnected)
+			return;
+		
 		if(GameControl.instance.isPaused)
 			return;
 
@@ -69,7 +72,10 @@ public partial class FirstPersonDrifter : CharacterBody3D
 
 		Velocity = tempVelocity;
 		Velocity += gravity;
-		
-		MoveAndSlide();
+
+		if (MoveAndSlide())
+		{
+			NetworkManager.instance.UpdatePosition(Position);
+		}
 	}
 }

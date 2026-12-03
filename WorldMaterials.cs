@@ -7,7 +7,7 @@ public partial class WorldMaterials : WorldEnvironment
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		PaintingController.instance.paintingMaterials = shaderMaterials;
+		PaintingController.instance.paintingMaterials.AddRange(shaderMaterials);
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
