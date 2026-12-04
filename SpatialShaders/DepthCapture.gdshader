@@ -46,10 +46,10 @@ vec4 Blur(sampler2D tex, vec2 uv, int steps){
 }
 
 void fragment() {
-	float depth = Blur(_Depth, SCREEN_UV, 1).r;
+	float depth = texture(_Depth, SCREEN_UV, 1).r;
 	vec4 layer = texture(_Screen, SCREEN_UV);
 	
-	depth = max(depth, fwidth(depth));
+	//depth = max(depth, fwidth(depth));
 	//depth = 1.0 / (depth * INV_PROJECTION_MATRIX[2].w + INV_PROJECTION_MATRIX[3].w);
 	vec3 c = vec3(encode_float(depth), layer.g);
 	

@@ -3,7 +3,7 @@ using Godot.Collections;
 using System;
 
 [Tool]
-public partial class AnimatedNode : AnimatableBody3D
+public partial class AnimatedNode : Node3D
 {
 	AnimationPlayer thisAnimationPlayer;
 
@@ -13,6 +13,8 @@ public partial class AnimatedNode : AnimatableBody3D
 
 	Transform3D[] thisTransforms = new Transform3D[128];
 
+	[Export] MeshInstance3D animatedObjectMesh;
+	[Export] Node3D animatedBody;
 	public ShaderMaterial material;
     public override void _Ready()
     {
@@ -22,7 +24,8 @@ public partial class AnimatedNode : AnimatableBody3D
 		if(animatedRefrence == -1)
 			QueueFree();
 		
-		material = ((ShaderMaterial)GetChild<MeshInstance3D>(1).GetSurfaceOverrideMaterial(0));
+		material = (ShaderMaterial)animatedObjectMesh.GetSurfaceOverrideMaterial(0).Duplicate(true);
+		animatedObjectMesh.SetSurfaceOverrideMaterial(0, material);
 		PaintingController.instance.paintingMaterials.Add(material);
 		material.SetShaderParameter("_CapturedTransforms", new Array<Transform3D>(thisTransforms));
 
@@ -76,7 +79,7 @@ public partial class AnimatedNode : AnimatableBody3D
 		else if(isPlaying)
 		{
 			isPlaying = false;
-			thisAnimationPlayer.Pause();
+			
 			//collect and pause animated here
 		}
 
@@ -85,9 +88,10 @@ public partial class AnimatedNode : AnimatableBody3D
 
 	public Transform3D CollectTransform()
 	{
+		thisAnimationPlayer.Pause();
 		Transform3D tempTrans = new Transform3D();
-		tempTrans.Basis = GlobalTransform.Basis;
-		tempTrans.Origin = GlobalTransform.Origin;
+		tempTrans.Basis = animatedBody.GlobalTransform.Basis;
+		tempTrans.Origin = animatedBody.GlobalTransform.Origin;
 		return tempTrans;
 
 	}

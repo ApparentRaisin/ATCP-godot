@@ -98,27 +98,27 @@ length = 0.001
 tracks/0/type = "rotation_3d"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Scene/AnimatableBody3D")
+tracks/0/path = NodePath("AnimatableBody3D")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
-tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1)
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0, 0.99999994)
 
-[sub_resource type="Animation" id="Animation_r51hy"]
+[sub_resource type="Animation" id="Animation_q080f"]
 resource_name = "Spin"
 length = 6.0
 loop_mode = 1
 tracks/0/type = "rotation_3d"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Scene/AnimatableBody3D")
+tracks/0/path = NodePath("AnimatableBody3D")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
-tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 3, 1, 0, -1, 0, 0, 6, 1, 0, 0, 0, -1)
+tracks/0/keys = PackedFloat32Array(-0.4, 1, 0, 0, 0, 0.99999994, 0, 1, 0, 1, 0, 0, 3, 1, 0, 0, 0, 1, 6, 1, 0, 1, 0, 0)
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_nq4wj"]
 _data = {
 &"RESET": SubResource("Animation_ifirh"),
-&"Spin": SubResource("Animation_r51hy")
+&"Spin": SubResource("Animation_q080f")
 }
 
 [sub_resource type="BoxMesh" id="BoxMesh_dqxiu"]
@@ -1383,21 +1383,29 @@ multi = ExtResource("41_ifirh")
 [node name="Scene" type="Node3D" parent="." unique_id=1397757640]
 script = ExtResource("1_nq4wj")
 
-[node name="AnimatableBody3D" type="AnimatableBody3D" parent="Scene" unique_id=1344882448]
-transform = Transform3D(-0.6834356, 0, 1.7460071, 0, 1.875, 0, -1.7460071, 0, -0.6834356, 2.6282728, -0.6241287, -4.042678)
+[node name="AnimatedObjectParent" type="Node3D" parent="Scene" unique_id=461615487 node_paths=PackedStringArray("animatedObjectMesh", "animatedBody")]
+transform = Transform3D(1.875, 0, 0, 0, 1.875, 0, 0, 0, 1.875, 2.6282728, -0.6241287, -4.042678)
 script = ExtResource("42_r51hy")
+animatedObjectMesh = NodePath("AnimatableBody3D/MeshInstance3D")
+animatedBody = NodePath("AnimatableBody3D")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Scene/AnimatableBody3D" unique_id=195393961]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Scene/AnimatedObjectParent" unique_id=195393961]
 reset_on_save = false
-root_node = NodePath("../../..")
+root_motion_local = true
+callback_mode_process = 0
+callback_mode_method = 1
 libraries/ = SubResource("AnimationLibrary_nq4wj")
 autoplay = &"Spin"
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Scene/AnimatableBody3D" unique_id=742872868]
+[node name="AnimatableBody3D" type="AnimatableBody3D" parent="Scene/AnimatedObjectParent" unique_id=1344882448]
+transform = Transform3D(-0.99999994, 0, -8.742277e-08, 0, 0.99999994, 0, 8.742277e-08, 0, -0.99999994, 0, 0, 0)
+sync_to_physics = false
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Scene/AnimatedObjectParent/AnimatableBody3D" unique_id=742872868]
 mesh = SubResource("BoxMesh_dqxiu")
 surface_material_override/0 = ExtResource("9_q080f")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Scene/AnimatableBody3D" unique_id=1997854056]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scene/AnimatedObjectParent/AnimatableBody3D" unique_id=1997854056]
 shape = SubResource("BoxShape3D_dqxiu")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Scene" unique_id=760803741]
@@ -1412,7 +1420,7 @@ material = ExtResource("4_aq4fw")
 shape = SubResource("ConcavePolygonShape3D_myinc")
 
 [node name="StaticBody3D2" type="StaticBody3D" parent="Scene" unique_id=2135025108]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3548584, -1.4567628, -1.7333374)
+transform = Transform3D(0.6772426, 0, -0.7357598, 0, 1, 0, 0.7357598, 0, 0.6772426, -4.167409, -1.4567628, -3.3126078)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="Scene/StaticBody3D2" unique_id=296879231]
 transform = Transform3D(0.9999447, -0.008733098, 0.005865711, 0.00865999, 0.9998859, 0.012377563, -0.0059731193, -0.012326089, 0.9999062, -0.993423, 2.0017624, -1.696799)

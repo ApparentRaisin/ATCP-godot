@@ -189,6 +189,7 @@ public partial class PaintingController : Node
 		}
 		Rect2I screenRect = new Rect2I(new Vector2I(0,0), new Vector2I(960,540));
 		drawingBackBuffer.BlitRect(screenRect, currentDrawingTexture, null, 0, copyMaterial);
+		//paintMaterial.SetShaderParameter("_DrawTextureBackBuffer", drawingBackBuffer);
 		Image img = currentDrawingTexture.GetImage();
 		EncodePng(img, activeProjections[0],activeTransform[0], currentDrawingRef);
 		NetworkManager.instance.SendDrawingImage(img, currentDrawingRef);
