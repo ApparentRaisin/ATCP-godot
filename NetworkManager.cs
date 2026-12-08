@@ -115,7 +115,10 @@ public partial class NetworkManager : Node
 	[Rpc(MultiplayerApi.RpcMode.AnyPeer, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
 	void UpdatePlayerPosition_client(int player, Vector3 newPosition)
 	{
-		players[player].UpdatePosition(newPosition);
+		if (Multiplayer.IsServer())
+		{
+			players[player].UpdatePosition(newPosition);
+		}		
 	}
 
 	public void UpdatePosition(Vector3 newPosition)

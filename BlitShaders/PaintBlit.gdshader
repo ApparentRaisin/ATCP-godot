@@ -21,17 +21,15 @@ float Blur(sampler2D tex, vec2 uv, int steps){
 		for(int y = -steps; y <= steps; y++){
 			col = max(col, texture(tex, uv + vec2(float(x),float(y)) * pixel_size * 1.5).a);
 		}
-	}
-	
-	//col /= ((float(steps) * 2. + 1.) * (float(steps) * 2. + 1.));
-	
+	}	
 	return col;
 }
+
 
 void blit() {
 	// Called for each pixel inside the given rect on the DrawableTexture.
 	vec4 color = texture(_Blit0, UV);
-	float backbufferA = Blur(_DrawTextureBackBuffer, FRAGCOORD.xy/_ViewportSize, 1);
+	float backbufferA = Blur(_DrawTextureBackBuffer, FRAGCOORD.xy/_ViewportSize, 2);
 	vec4 backbuffer = texture(_DrawTextureBackBuffer, FRAGCOORD.xy/_ViewportSize);
 	vec4 t = texture(_DepthTexture, FRAGCOORD.xy/_ViewportSize);
 	

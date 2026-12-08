@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://d33avn0cgjy1k"]
+
+[ext_resource type="Shader" uid="uid://dly06gedg22t5" path="res://Bendy.gdshader" id="1_7lh8k"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_7lh8k")
+shader_parameter/_Elbow = Vector3(0, 0, 0)
+shader_parameter/_Hand = Vector3(0, 0.04355681, 1.6914637)

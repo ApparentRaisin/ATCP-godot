@@ -44,7 +44,6 @@ public partial class PaintButton : TextureButton
 
 	public void SetColor(int x, int y)
 	{
-		GD.Print((y * 15) + x);
 		if(PaintingController.instance != null)
 		{
 			GetChild<TextureRect>(0).Modulate = PaintingController.instance.GetColorFromLookup(x,y);

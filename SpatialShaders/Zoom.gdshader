@@ -16,8 +16,10 @@ void vertex() {
 void fragment() {
 	vec4 color = texture(screen_texture, SCREEN_UV/float(_Zoom) + _Position);
 	
-	float b = texture(_BrushTexture, ((SCREEN_UV - _MousePosition)  * (540./_BrushSize) * vec2(16./9.,1.) + vec2(0.5,0.5))).a;
-	if(_Painting > 0.5 && b > 0.){
+	vec2 brushUV = (SCREEN_UV - _MousePosition)  * (540./_BrushSize) * vec2(16./9.,1.) + vec2(0.5,0.5);
+	
+	float b = texture(_BrushTexture, brushUV).a;
+	if(_Painting > 0.5 && b > 0. && brushUV.x > 0. && brushUV.x < 1. && brushUV.y > 0. && brushUV.y < 1.){
 		color.rgb = mix(color.rgb, vec3(b), 0.2);
 	}
 	COLOR = color;

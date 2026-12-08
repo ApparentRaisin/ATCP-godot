@@ -45,8 +45,20 @@ vec4 Blur(sampler2D tex, vec2 uv, int steps){
 	return col;
 }
 
+
+float BlurMax(sampler2D tex, vec2 uv, int steps){
+	vec2 pixel_size = 1.0 / vec2(textureSize(tex, 0));
+	float col = 1.;
+	for(int x = -steps; x <= steps; x++){
+		for(int y = -steps; y <= steps; y++){
+			col = min(col, texture(tex, uv + vec2(float(x),float(y)) * pixel_size * 1.5).r);
+		}
+	}	
+	return col;
+}
+
 void fragment() {
-	float depth = texture(_Depth, SCREEN_UV, 1).r;
+	float depth = BlurMax(_Depth, SCREEN_UV, 1);
 	vec4 layer = texture(_Screen, SCREEN_UV);
 	
 	//depth = max(depth, fwidth(depth));

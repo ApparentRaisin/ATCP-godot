@@ -1,6 +1,15 @@
 [gd_scene format=3 uid="uid://dpxonwqq870ba"]
 
 [ext_resource type="Script" uid="uid://coa1r68kedggb" path="res://MultiplayerNode.cs" id="1_2mtgd"]
+[ext_resource type="Material" uid="uid://drr386o66rqu6" path="res://PaintingMaterialMoving.tres" id="2_d0cn2"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_2mtgd"]
+properties/0/path = NodePath("MultiplayerNode:position")
+properties/0/spawn = false
+properties/0/replication_mode = 2
+properties/1/path = NodePath("MultiplayerNode:rotation")
+properties/1/spawn = false
+properties/1/replication_mode = 2
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_g2xtj"]
 
@@ -10,12 +19,17 @@
 script = ExtResource("1_2mtgd")
 characterNode = NodePath("MultiplayerNode")
 
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=2024220443]
+replication_config = SubResource("SceneReplicationConfig_2mtgd")
+visibility_update_mode = 1
+
 [node name="MultiplayerNode" type="AnimatableBody3D" parent="." unique_id=430800969]
 collision_layer = 2
 collision_mask = 2
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="MultiplayerNode" unique_id=384265902]
 mesh = SubResource("CapsuleMesh_g2xtj")
+surface_material_override/0 = ExtResource("2_d0cn2")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MultiplayerNode" unique_id=2056273837]
 shape = SubResource("CapsuleShape3D_g2xtj")
