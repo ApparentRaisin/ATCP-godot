@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ucpk7r4mbbje" path="res://Arm.cs" id="1_ll5if"]
 [ext_resource type="PackedScene" uid="uid://cpfvrmb2vhq7v" path="res://ATCPCharBody.fbx" id="1_pgftm"]
+[ext_resource type="Script" uid="uid://dlxaol67mjmer" path="res://AnimatedCharacterController.cs" id="1_woyhd"]
 [ext_resource type="Material" uid="uid://d33avn0cgjy1k" path="res://Arm.tres" id="2_3du5s"]
 [ext_resource type="PackedScene" uid="uid://cndmj1jpsxjaw" path="res://ATCPCharLeg.fbx" id="3_3du5s"]
 
@@ -25,7 +26,14 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 
-[node name="Node3D" type="Node3D" unique_id=684921277]
+[sub_resource type="BoxMesh" id="BoxMesh_uegmi"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_yu4g6"]
+data = PackedVector3Array(-0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
+
+[node name="PlayerAnimated" type="Node3D" unique_id=684921277 node_paths=PackedStringArray("leftFoot")]
+script = ExtResource("1_woyhd")
+leftFoot = NodePath("LeftFoot")
 
 [node name="RightHand" type="Node3D" parent="." unique_id=2144412681]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 2.5, 0)
@@ -46,7 +54,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 2.5, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00091409683, -0.08385414, -0.98985744)
 
 [node name="LeftFoot" type="Node3D" parent="." unique_id=1781923330]
-transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, -0.65, 0.4, 0)
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, -0.65, -1.1294442, 0)
 
 [node name="Knee" type="Node3D" parent="LeftFoot" unique_id=471900871]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16418883, 1.0115829)
@@ -165,7 +173,7 @@ settings/0/extend_end_bone = false
 
 [node name="ATCPCharLeg" parent="ATCPCharBody/RightLeg/Skeleton3D" unique_id=103512713 instance=ExtResource("3_3du5s")]
 
-[node name="Sphere_003" parent="ATCPCharBody/RightLeg/Skeleton3D/ATCPCharLeg" index="0" unique_id=938880546]
+[node name="Sphere_003" parent="ATCPCharBody/RightLeg/Skeleton3D/ATCPCharLeg" index="0" unique_id=386368962]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.024475038, 0, -4.0882476e-24)
 instance_shader_parameters/_Elbow = Vector3(-0.12639038, -0.5722552, 0.81027734)
 instance_shader_parameters/_Endpoint = Vector3(0, 0, 1.0000001)
@@ -286,15 +294,24 @@ settings/0/extend_end_bone = false
 
 [node name="ATCPCharLeg" parent="ATCPCharBody/LeftLeg/Skeleton3D" unique_id=763472114 instance=ExtResource("3_3du5s")]
 
-[node name="Sphere_003" parent="ATCPCharBody/LeftLeg/Skeleton3D/ATCPCharLeg" index="0" unique_id=938880546]
+[node name="Sphere_003" parent="ATCPCharBody/LeftLeg/Skeleton3D/ATCPCharLeg" index="0" unique_id=386368962]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.024475038, 0, -4.0882476e-24)
-instance_shader_parameters/_Elbow = Vector3(-0.27760518, -0.55176044, 0.786445)
+instance_shader_parameters/_Elbow = Vector3(-0.1367773, 0.10817262, 0.984678)
 instance_shader_parameters/_Endpoint = Vector3(0, 0, 1.0000001)
 instance_shader_parameters/_Factor = 0.66
-instance_shader_parameters/_Hand = Vector3(-0.390642, 0.30894583, 1.2828395)
+instance_shader_parameters/_Hand = Vector3(-0.27355456, 0.21634525, 1.969356)
 instance_shader_parameters/_Offset = -0.1
 instance_shader_parameters/_SetHand = 1.0
 surface_material_override/0 = ExtResource("2_3du5s")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=784545521]
+transform = Transform3D(5.75317, 0, 0, 0, 1, 0, 0, 0, 5.099774, -0.548056, -1.8294443, 0.33303094)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1929871056]
+mesh = SubResource("BoxMesh_uegmi")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1699239648]
+shape = SubResource("ConcavePolygonShape3D_yu4g6")
 
 [editable path="ATCPCharBody"]
 [editable path="ATCPCharBody/RightLeg/Skeleton3D/ATCPCharLeg"]
