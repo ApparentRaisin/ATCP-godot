@@ -11,15 +11,15 @@ void vertex() {
 vec2 encode_float(float v) {
   vec2 c = vec2(0.0, 0.0);
   if (v < 0.0) { // if it's negative
-    c[0] += 64.0;
-    v = -v;
+	c[0] += 64.0;
+	v = -v;
   }
   float f = 0.0;
   float e = ceil(log2(v)); // largest exponent of 2 that is larger
   float m = v * exp2(-e); // percentage of e
   if (e < 0.0) { // if it's a fraction
-    e = -e;
-    c[0] += 128.0;
+	e = -e;
+	c[0] += 128.0;
   }
   c[0] += e;
   m *= 255.0;

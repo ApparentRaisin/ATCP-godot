@@ -75,7 +75,7 @@ public partial class FirstPersonDrifter : CharacterBody3D
 
 		if (MoveAndSlide() || Velocity.Length() > 0.01f)
 		{
-			NetworkManager.instance.UpdatePosition(Position);
+			NetworkManager.instance.UpdatePosition(Position, Rotation);
 		}
 	}
 }

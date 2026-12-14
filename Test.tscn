@@ -77,8 +77,6 @@ viewport_path = NodePath("DepthCapture")
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dqxiu"]
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_dqxiu"]
-
 [sub_resource type="Environment" id="Environment_dqxiu"]
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_g2xtj"]
@@ -121,7 +119,7 @@ _data = {
 &"Spin": SubResource("Animation_q080f")
 }
 
-[sub_resource type="BoxMesh" id="BoxMesh_dqxiu"]
+[sub_resource type="SphereMesh" id="SphereMesh_iaxgj"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dqxiu"]
 
@@ -143,7 +141,7 @@ oversampling = false
 size = Vector2i(960, 540)
 
 [node name="DepthCamera" type="Camera3D" parent="DepthCapture" unique_id=1989778373]
-transform = Transform3D(0.70976675, 0, 0.7044368, 0, 1, 0, -0.7044368, 0, 0.70976675, 0, 0.675, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="DepthCapture/DepthCamera" unique_id=1451023079]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, -0.475)
@@ -152,7 +150,6 @@ mesh = SubResource("QuadMesh_dqxiu")
 surface_material_override/0 = SubResource("ShaderMaterial_aq4fw")
 
 [node name="FirstPersonDrifter" type="CharacterBody3D" parent="." unique_id=261850980]
-transform = Transform3D(0.70976675, 0, 0.7044368, 0, 1, 0, -0.7044368, 0, 0.70976675, 0, 0, 0)
 axis_lock_angular_x = true
 axis_lock_angular_y = true
 axis_lock_angular_z = true
@@ -180,10 +177,6 @@ remote_path = NodePath("../../../DepthCapture/DepthCamera")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FirstPersonDrifter" unique_id=1806443505]
 shape = SubResource("CapsuleShape3D_dqxiu")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="FirstPersonDrifter" unique_id=1311627877]
-visible = false
-mesh = SubResource("CapsuleMesh_dqxiu")
 
 [node name="Node" type="Node" parent="FirstPersonDrifter" unique_id=886485330]
 script = ExtResource("3_2au82")
@@ -1402,7 +1395,8 @@ transform = Transform3D(-0.99999994, 0, -8.742277e-08, 0, 0.99999994, 0, 8.74227
 sync_to_physics = false
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Scene/AnimatedObjectParent/AnimatableBody3D" unique_id=742872868]
-mesh = SubResource("BoxMesh_dqxiu")
+layers = 7
+mesh = SubResource("SphereMesh_iaxgj")
 surface_material_override/0 = ExtResource("9_q080f")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Scene/AnimatedObjectParent/AnimatableBody3D" unique_id=1997854056]
@@ -1410,9 +1404,11 @@ shape = SubResource("BoxShape3D_dqxiu")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Scene" unique_id=760803741]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3548584, -1.4567628, -1.7333374)
+collision_layer = 7
 
 [node name="CSGBox3D" type="CSGBox3D" parent="Scene/StaticBody3D" unique_id=237832752]
 transform = Transform3D(0.9999447, -0.008733098, 0.005865711, 0.00865999, 0.9998859, 0.012377563, -0.0059731193, -0.012326089, 0.9999062, -0.0019311905, -2.3841858e-07, 0.010302782)
+layers = 7
 size = Vector3(12.829834, 0.3779297, 16.719604)
 material = ExtResource("4_aq4fw")
 
@@ -1424,6 +1420,7 @@ transform = Transform3D(0.6772426, 0, -0.7357598, 0, 1, 0, 0.7357598, 0, 0.67724
 
 [node name="CSGBox3D" type="CSGBox3D" parent="Scene/StaticBody3D2" unique_id=296879231]
 transform = Transform3D(0.9999447, -0.008733098, 0.005865711, 0.00865999, 0.9998859, 0.012377563, -0.0059731193, -0.012326089, 0.9999062, -0.993423, 2.0017624, -1.696799)
+layers = 7
 size = Vector3(2.932312, 4.4404297, 1.4926453)
 material = ExtResource("4_aq4fw")
 

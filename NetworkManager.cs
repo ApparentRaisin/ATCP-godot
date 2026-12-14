@@ -14,7 +14,7 @@ public partial class NetworkManager : Node
 		multiplayerNode = GD.Load<PackedScene>("res://MultiplayerController.tscn");
 	}
 
-	Dictionary<int, MultiplayerNode> players = new Dictionary<int, MultiplayerNode>();
+	public Dictionary<int, MultiplayerNode> players = new Dictionary<int, MultiplayerNode>();
 
 	public static bool isConnected = true;
 
@@ -113,23 +113,23 @@ public partial class NetworkManager : Node
 	}
 
 	[Rpc(MultiplayerApi.RpcMode.AnyPeer, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
-	void UpdatePlayerPosition_client(int player, Vector3 newPosition)
+	void UpdatePlayerPosition_client(int player, Vector3 newPosition, Vector3 newRotation)
 	{
 		if (Multiplayer.IsServer())
 		{
-			players[player].UpdatePosition(newPosition);
+			players[player].UpdatePosition(newPosition, newRotation);
 		}		
 	}
 
-	public void UpdatePosition(Vector3 newPosition)
+	public void UpdatePosition(Vector3 newPosition, Vector3 newRotation)
 	{
 		if (Multiplayer.IsServer())
 		{
-			players[0].UpdatePosition(newPosition);
+			players[0].UpdatePosition(newPosition, newRotation);
 		}
 		else
 		{
-			RpcId(0,MethodName.UpdatePlayerPosition_client, [Multiplayer.GetUniqueId(), newPosition]);
+			RpcId(0,MethodName.UpdatePlayerPosition_client, [Multiplayer.GetUniqueId(), newPosition, newRotation]);
 		}
 		
 	}

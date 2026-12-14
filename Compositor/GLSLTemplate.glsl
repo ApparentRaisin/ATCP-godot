@@ -53,18 +53,23 @@ void main() {
 		return;
 	}
 
+	const float _Step = 0.5;
+
 	//outline
-	float depth = get_linear_depth(uv_normalized + vec2(1.,0.) * texel) - get_linear_depth(uv_normalized + vec2(-1.,0.) * texel);
-	depth += get_linear_depth(uv_normalized + vec2(0.,1.) * texel) - get_linear_depth(uv_normalized + vec2(0.,-1.) * texel);
+	float depth = get_linear_depth(uv_normalized + vec2(_Step,0.) * texel) - get_linear_depth(uv_normalized + vec2(-_Step,0.) * texel);
+	depth += get_linear_depth(uv_normalized + vec2(0.,_Step) * texel) - get_linear_depth(uv_normalized + vec2(0.,-_Step) * texel);
 	
-	vec4 normal = get_normal_roughness(uv_normalized + vec2(1.,0.) * texel) - get_normal_roughness(uv_normalized + vec2(-1.,0.) * texel);
-	normal += get_normal_roughness(uv_normalized + vec2(0.,1.) * texel) - get_normal_roughness(uv_normalized + vec2(0.,-1.) * texel);
+	vec4 normal = get_normal_roughness(uv_normalized + vec2(_Step,0.) * texel) - get_normal_roughness(uv_normalized + vec2(-_Step,0.) * texel);
+	normal += get_normal_roughness(uv_normalized + vec2(0.,_Step) * texel) - get_normal_roughness(uv_normalized + vec2(0.,-_Step) * texel);
 	
+	normal = pow(normal, vec4(3,3,3,3));
+
 	vec3 cS = vec3(uv_normalized*2.-1.,1);
 	vec4 p = cS.xyzz;
     vec3 ray = (params.inv_proj_matix * p.xyzz).xyz;
 	ray.xy *= -1;
     ray.z = 1;
+
 	float diff = dot(ray,get_normal_roughness(uv_normalized).xyz);
 
 	float outline = length(abs(normal)) + abs(depth) * diff;
@@ -79,6 +84,7 @@ void main() {
 	if (uv2.x >= size.x || uv2.y >= size.y) {
 		return;
 	}
+
 	vec4 testingScale = texture(color_texture, uv_normalized);
 	
 	imageStore(color_image, (uv), final - outlineVec);

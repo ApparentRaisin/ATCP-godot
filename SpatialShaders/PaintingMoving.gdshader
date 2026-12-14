@@ -46,8 +46,8 @@ float decode_float(vec2 inp){
 float hash13(vec3 p3)
 {
 	p3  = fract(p3 * .1031);
-    p3 += dot(p3, p3.zyx + 33.33);
-    return fract((p3.x + p3.y) * p3.z);
+	p3 += dot(p3, p3.zyx + 33.33);
+	return fract((p3.x + p3.y) * p3.z);
 }
 
 void fragment() {
@@ -67,7 +67,7 @@ void fragment() {
 			highp float depth = decode_float(c.xy);
 			highp float linear_depth = 1. / ((depth * (1./0.05 - 1./4000.)) + (1./4000.));
 			float depthV = linear_depth - screenPosition.z  > 0. ? 1. : 0.;
-			outColor = mix(outColor, vec4(c.z, c.w, 0, 1), (c.w > outColor.g ? 1. : 0.) * depthV);
+			outColor = mix(outColor, vec4(c.z, c.w, 1, 1), (c.w > outColor.g ? 1. : 0.) * depthV);
 		}
 		else
 		{
@@ -81,7 +81,7 @@ void fragment() {
 			highp float depth = decode_float(currentTex.xy);
 			highp float linear_depth = 1. / ((depth * (1./0.05 - 1./4000.)) + (1./4000.));
 			float depthV = linear_depth - screenPosition.z > 0. ? 1. : 0.;
-			outColor = mix(outColor, vec4(currentTex.z, currentTex.w, 0, 1), (currentTex.w > outColor.g ? 1. : 0.) * depthV);
+			outColor = mix(outColor, vec4(currentTex.z, currentTex.w, 1, 1), (currentTex.w > outColor.g ? 1. : 0.) * depthV);
 		}
 	}
 	

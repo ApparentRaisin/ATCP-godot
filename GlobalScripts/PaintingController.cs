@@ -228,6 +228,11 @@ public partial class PaintingController : Node
 			animatedTransforms[(currentCamera*80) + i] = activeAnimatedTransform[i].CollectTransform();
 		}
 
+		foreach(int key in NetworkManager.instance.players.Keys)
+		{
+			playerTransforms[(currentCamera*8) + key] = NetworkManager.instance.players[key].CollectTransform();
+		}
+
 		currentCamera++;
 
 		UpdateMaterials();
@@ -253,6 +258,7 @@ public partial class PaintingController : Node
 	Projection[] projections = new Projection[128];
 	Transform3D[] transforms = new Transform3D[128];
 	public Transform3D[] animatedTransforms = new Transform3D[80 * 128];
+	public Transform3D[] playerTransforms = new Transform3D[8 * 128];
 	Array<Projection> activeProjections = new Array<Projection>();
 	Array<Transform3D> activeTransform = new Array<Transform3D>();
 	Array<AnimatedNode> activeAnimatedTransform = new Array<AnimatedNode>();
@@ -348,6 +354,13 @@ public partial class PaintingController : Node
 		{
 			activeAnimatedTransform[i].SetTransforms();
 		}
+
+		foreach(int key in NetworkManager.instance.players.Keys)
+		{
+			NetworkManager.instance.players[key].SetTransforms();
+		}
+			
+		
 	}
 	Color EncodeFloatRGBA(float v)
 	{
@@ -405,41 +418,45 @@ public partial class PaintingController : Node
 		GD.Print(animatedTransforms[(imageRef) * 80].Basis);
 		for(int i = 0; i < 80; i++)
 		{
-			EncodeTransform((imageRef) * 80 + i, tex);
+			EncodeTransform((imageRef) * 80 + i, (imageRef) * 80 + i - (currentDrawingRef * 80), animatedTransforms, tex, 0);
+		}
+
+		for(int i = 0; i < 8; i++)
+		{
+			EncodeTransform((imageRef) * 8 + i, i, playerTransforms, tex, 1);
 		}
 	}
-	void EncodeTransform(int transRef, Image tex)
+	void EncodeTransform(int transRef, int c, Transform3D[] fromArray, Image tex, int yOffset)
 	{
-		int c = transRef - (currentDrawingRef * 80);
-		tex.SetPixel(c*12,		tex.GetHeight()-1,EncodeFloatRGBA((animatedTransforms[transRef].Basis.Row0.X+100f)/200f));
-		tex.SetPixel(c*12+1,	tex.GetHeight()-1,EncodeFloatRGBA((animatedTransforms[transRef].Basis.Row0.Y+100f)/200f));
-		tex.SetPixel(c*12+2,	tex.GetHeight()-1,EncodeFloatRGBA((animatedTransforms[transRef].Basis.Row0.Z+100f)/200f));
-		tex.SetPixel(c*12+3,	tex.GetHeight()-1,EncodeFloatRGBA((animatedTransforms[transRef].Basis.Row1.X+100f)/200f));
-		tex.SetPixel(c*12+4,	tex.GetHeight()-1,EncodeFloatRGBA((animatedTransforms[transRef].Basis.Row1.Y+100f)/200f));
-		tex.SetPixel(c*12+5,	tex.GetHeight()-1,EncodeFloatRGBA((animatedTransforms[transRef].Basis.Row1.Z+100f)/200f));
-		tex.SetPixel(c*12+6,	tex.GetHeight()-1,EncodeFloatRGBA((animatedTransforms[transRef].Basis.Row2.X+100f)/200f));
-		tex.SetPixel(c*12+7,	tex.GetHeight()-1,EncodeFloatRGBA((animatedTransforms[transRef].Basis.Row2.Y+100f)/200f));
-		tex.SetPixel(c*12+8,	tex.GetHeight()-1,EncodeFloatRGBA((animatedTransforms[transRef].Basis.Row2.Z+100f)/200f));
-		tex.SetPixel(c*12+9,	tex.GetHeight()-1,EncodeFloatRGBA((animatedTransforms[transRef].Origin.X+100f)/200f));
-		tex.SetPixel(c*12+10,	tex.GetHeight()-1,EncodeFloatRGBA((animatedTransforms[transRef].Origin.Y+100f)/200f));
-		tex.SetPixel(c*12+11,	tex.GetHeight()-1,EncodeFloatRGBA((animatedTransforms[transRef].Origin.Z+100f)/200f));
+		tex.SetPixel(c*12,		tex.GetHeight()-(1+yOffset),EncodeFloatRGBA((fromArray[transRef].Basis.Row0.X+100f)/200f));
+		tex.SetPixel(c*12+1,	tex.GetHeight()-(1+yOffset),EncodeFloatRGBA((fromArray[transRef].Basis.Row0.Y+100f)/200f));
+		tex.SetPixel(c*12+2,	tex.GetHeight()-(1+yOffset),EncodeFloatRGBA((fromArray[transRef].Basis.Row0.Z+100f)/200f));
+		tex.SetPixel(c*12+3,	tex.GetHeight()-(1+yOffset),EncodeFloatRGBA((fromArray[transRef].Basis.Row1.X+100f)/200f));
+		tex.SetPixel(c*12+4,	tex.GetHeight()-(1+yOffset),EncodeFloatRGBA((fromArray[transRef].Basis.Row1.Y+100f)/200f));
+		tex.SetPixel(c*12+5,	tex.GetHeight()-(1+yOffset),EncodeFloatRGBA((fromArray[transRef].Basis.Row1.Z+100f)/200f));
+		tex.SetPixel(c*12+6,	tex.GetHeight()-(1+yOffset),EncodeFloatRGBA((fromArray[transRef].Basis.Row2.X+100f)/200f));
+		tex.SetPixel(c*12+7,	tex.GetHeight()-(1+yOffset),EncodeFloatRGBA((fromArray[transRef].Basis.Row2.Y+100f)/200f));
+		tex.SetPixel(c*12+8,	tex.GetHeight()-(1+yOffset),EncodeFloatRGBA((fromArray[transRef].Basis.Row2.Z+100f)/200f));
+		tex.SetPixel(c*12+9,	tex.GetHeight()-(1+yOffset),EncodeFloatRGBA((fromArray[transRef].Origin.X+100f)/200f));
+		tex.SetPixel(c*12+10,	tex.GetHeight()-(1+yOffset),EncodeFloatRGBA((fromArray[transRef].Origin.Y+100f)/200f));
+		tex.SetPixel(c*12+11,	tex.GetHeight()-(1+yOffset),EncodeFloatRGBA((fromArray[transRef].Origin.Z+100f)/200f));
 	}
-	Transform3D DecodeTransform(Image tex, int transRef)
+	Transform3D DecodeTransform(Image tex, int transRef, int yOffset)
 	{
 		Transform3D tempTrans = new Transform3D();
 		int c = transRef;
-		tempTrans.Basis.Row0.X = (DecodeFloatRGBA(	tex.GetPixel(c*12,		tex.GetHeight()-1)) * 200f) - 100f;
-		tempTrans.Basis.Row0.Y = (DecodeFloatRGBA(	tex.GetPixel(c*12+1,	tex.GetHeight()-1)) * 200f) - 100f;
-		tempTrans.Basis.Row0.Z = (DecodeFloatRGBA(	tex.GetPixel(c*12+2,	tex.GetHeight()-1)) * 200f) - 100f;
-		tempTrans.Basis.Row1.X = (DecodeFloatRGBA(	tex.GetPixel(c*12+3,	tex.GetHeight()-1)) * 200f) - 100f;
-		tempTrans.Basis.Row1.Y = (DecodeFloatRGBA(	tex.GetPixel(c*12+4,	tex.GetHeight()-1)) * 200f) - 100f;
-		tempTrans.Basis.Row1.Z = (DecodeFloatRGBA(	tex.GetPixel(c*12+5,	tex.GetHeight()-1)) * 200f) - 100f;
-		tempTrans.Basis.Row2.X = (DecodeFloatRGBA(	tex.GetPixel(c*12+6,	tex.GetHeight()-1)) * 200f) - 100f;
-		tempTrans.Basis.Row2.Y = (DecodeFloatRGBA(	tex.GetPixel(c*12+7,	tex.GetHeight()-1)) * 200f) - 100f;
-		tempTrans.Basis.Row2.Z = (DecodeFloatRGBA(	tex.GetPixel(c*12+8,	tex.GetHeight()-1)) * 200f) - 100f;
-		tempTrans.Origin.X = (DecodeFloatRGBA(		tex.GetPixel(c*12+9,	tex.GetHeight()-1))	* 200f) - 100f;
-		tempTrans.Origin.Y = (DecodeFloatRGBA(		tex.GetPixel(c*12+10,	tex.GetHeight()-1))	* 200f) - 100f;
-		tempTrans.Origin.Z = (DecodeFloatRGBA(		tex.GetPixel(c*12+11,	tex.GetHeight()-1))	* 200f) - 100f;
+		tempTrans.Basis.Row0.X = (DecodeFloatRGBA(	tex.GetPixel(c*12,		tex.GetHeight()-(1+yOffset))) * 200f) - 100f;
+		tempTrans.Basis.Row0.Y = (DecodeFloatRGBA(	tex.GetPixel(c*12+1,	tex.GetHeight()-(1+yOffset))) * 200f) - 100f;
+		tempTrans.Basis.Row0.Z = (DecodeFloatRGBA(	tex.GetPixel(c*12+2,	tex.GetHeight()-(1+yOffset))) * 200f) - 100f;
+		tempTrans.Basis.Row1.X = (DecodeFloatRGBA(	tex.GetPixel(c*12+3,	tex.GetHeight()-(1+yOffset))) * 200f) - 100f;
+		tempTrans.Basis.Row1.Y = (DecodeFloatRGBA(	tex.GetPixel(c*12+4,	tex.GetHeight()-(1+yOffset))) * 200f) - 100f;
+		tempTrans.Basis.Row1.Z = (DecodeFloatRGBA(	tex.GetPixel(c*12+5,	tex.GetHeight()-(1+yOffset))) * 200f) - 100f;
+		tempTrans.Basis.Row2.X = (DecodeFloatRGBA(	tex.GetPixel(c*12+6,	tex.GetHeight()-(1+yOffset))) * 200f) - 100f;
+		tempTrans.Basis.Row2.Y = (DecodeFloatRGBA(	tex.GetPixel(c*12+7,	tex.GetHeight()-(1+yOffset))) * 200f) - 100f;
+		tempTrans.Basis.Row2.Z = (DecodeFloatRGBA(	tex.GetPixel(c*12+8,	tex.GetHeight()-(1+yOffset))) * 200f) - 100f;
+		tempTrans.Origin.X = (DecodeFloatRGBA(		tex.GetPixel(c*12+9,	tex.GetHeight()-(1+yOffset)))	* 200f) - 100f;
+		tempTrans.Origin.Y = (DecodeFloatRGBA(		tex.GetPixel(c*12+10,	tex.GetHeight()-(1+yOffset)))	* 200f) - 100f;
+		tempTrans.Origin.Z = (DecodeFloatRGBA(		tex.GetPixel(c*12+11,	tex.GetHeight()-(1+yOffset)))	* 200f) - 100f;
 		return tempTrans;
 	}
 	public void DecodePng(Image tex)
@@ -480,11 +497,16 @@ public partial class PaintingController : Node
 		projections[currentCamera] = (tempProjection);
 		
 		transforms[currentCamera] = (tempTrans);
-		GD.Print(DecodeTransform(tex,1).Basis);
 		for(int i = 0; i < 80; i++)
 		{
-			animatedTransforms[(currentCamera * 80) + i] = DecodeTransform(tex,i);
+			animatedTransforms[(currentCamera * 80) + i] = DecodeTransform(tex,i,0);
 		}
+
+		for(int i = 0; i < 8; i++)
+		{
+			playerTransforms[(currentCamera * 8) + i] = DecodeTransform(tex,i,1);
+		}
+
 		currentSceneTextures.UpdateLayer(tex, currentCamera);
 		currentCamera++;
 	}

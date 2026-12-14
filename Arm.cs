@@ -31,17 +31,9 @@ public partial class Arm : Skeleton3D
 			
 		}
 
-		if(skeleton != null && skeleton.GetBoneCount() < 2)
-		{
-			GD.Print("make");
-			skeleton.AddBone("One");
-			skeleton.AddBone("Two");
-			skeleton.AddBone("Three");
-		}
-
 		thisInstance.SetInstanceShaderParameter("_Factor", factor);
 		thisInstance.SetInstanceShaderParameter("_Offset", offset);
-		thisInstance.SetInstanceShaderParameter("_Endpoint", EndPoint.GlobalTransform.Basis.Z);
+		thisInstance.SetInstanceShaderParameter("_Endpoint", EndPoint.GlobalBasis.Z);
 		thisInstance.SetInstanceShaderParameter("_SetHand", setHand);
 	
 	}

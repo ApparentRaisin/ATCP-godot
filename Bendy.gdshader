@@ -1,5 +1,5 @@
 shader_type spatial;
-//render_mode unshaded;
+render_mode unshaded;
 
 varying float delta;
 
@@ -22,8 +22,8 @@ mat4 LookDir(vec3 direction, vec3 tangent, vec3 from){
 vec3 hash33(vec3 p3)
 {
 	p3 = fract(p3 * vec3(.1031, .1030, .0973));
-    p3 += dot(p3, p3.yxz+33.33);
-    return fract((p3.xxy + p3.yxx)*p3.zyx);
+	p3 += dot(p3, p3.yxz+33.33);
+	return fract((p3.xxy + p3.yxx)*p3.zyx);
 
 }
 
@@ -47,7 +47,7 @@ void vertex() {
 	v = clamp(v-1.,0.,1.);
 	vec3 final = _SetHand < 0.5? 
 	(LookDir(direction,tangent, lookAtPosition0 + normalize(direction) * (delta - _Factor * 3.)) * vec4(VERTEX,1.)).xyz : 
-	(LookDir(_Endpoint,tangent, lookAtPosition0 + _Endpoint * (delta - _Factor * 3.) + vec3(0.4,0.4,0.4) * _Endpoint) * vec4(VERTEX,1.)).xyz;
+	lookAtPosition0;
 	VERTEX = mix( (LookDir(direction,tangent, lookAtPosition0) * vec4(VERTEX,1.)).xyz, final, clamp(v * 10.,0.,1.));
 	//VERTEX = (LookDir(direction,tangent, lookAtPosition0) * vec4(VERTEX,1.)).xyz;
 	if(v > 1.){
@@ -62,7 +62,7 @@ void vertex() {
 
 void fragment() {
 	float v =  pow(delta,0.2)-0.15;
-	ALBEDO = vec3(1,1,1);// mix(vec3(1,1,1), vec3(0,0,0), clamp(v,0.,1.));// Called for every pixel the material is visible on.
+	ALBEDO = vec3(0.05859375,0,0);// mix(vec3(1,1,1), vec3(0,0,0), clamp(v,0.,1.));// Called for every pixel the material is visible on.
 }
 
 //void light() {

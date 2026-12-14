@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://coa1r68kedggb" path="res://MultiplayerNode.cs" id="1_2mtgd"]
 [ext_resource type="Material" uid="uid://drr386o66rqu6" path="res://PaintingMaterialMoving.tres" id="2_d0cn2"]
+[ext_resource type="PackedScene" uid="uid://ckk3qfdysi0m" path="res://TestingShader.tscn" id="3_wyda6"]
+[ext_resource type="Material" uid="uid://bj8t1430kdbo3" path="res://Basic.tres" id="4_wdp0c"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_2mtgd"]
 properties/0/path = NodePath("MultiplayerNode:position")
@@ -15,9 +17,10 @@ properties/1/replication_mode = 2
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g2xtj"]
 
-[node name="Multiplayer" type="Node3D" unique_id=1231135716 node_paths=PackedStringArray("characterNode")]
+[node name="Multiplayer" type="Node3D" unique_id=1231135716 node_paths=PackedStringArray("characterNode", "bodyMesh")]
 script = ExtResource("1_2mtgd")
 characterNode = NodePath("MultiplayerNode")
+bodyMesh = NodePath("PlayerAnimated/ATCPCharBody/Sphere")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=2024220443]
 replication_config = SubResource("SceneReplicationConfig_2mtgd")
@@ -26,10 +29,49 @@ visibility_update_mode = 1
 [node name="MultiplayerNode" type="AnimatableBody3D" parent="." unique_id=430800969]
 collision_layer = 2
 collision_mask = 2
+sync_to_physics = false
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="MultiplayerNode" unique_id=384265902]
+visible = false
 mesh = SubResource("CapsuleMesh_g2xtj")
 surface_material_override/0 = ExtResource("2_d0cn2")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MultiplayerNode" unique_id=2056273837]
 shape = SubResource("CapsuleShape3D_g2xtj")
+
+[node name="PlayerAnimated" parent="." unique_id=684921277 node_paths=PackedStringArray("playerRefrence", "toReplicate") instance=ExtResource("3_wyda6")]
+transform = Transform3D(0.375, 0, 0, 0, 0.375, 0, 0, 0, 0.375, 0, -0.96598613, 0)
+playerRefrence = NodePath("../MultiplayerNode")
+toReplicate = [NodePath("RightFoot"), NodePath("LeftFoot")]
+
+[node name="Sphere_004" parent="PlayerAnimated/RightFoot" parent_id_path=PackedInt32Array(684921277, 519943945) index="1" unique_id=606327197]
+surface_material_override/0 = ExtResource("4_wdp0c")
+
+[node name="Sphere_004" parent="PlayerAnimated/LeftFoot" parent_id_path=PackedInt32Array(684921277, 1781923330) index="1" unique_id=1657762530]
+surface_material_override/0 = ExtResource("4_wdp0c")
+
+[node name="Sphere" parent="PlayerAnimated/ATCPCharBody" parent_id_path=PackedInt32Array(684921277, 665323150) index="0" unique_id=332651694]
+surface_material_override/0 = ExtResource("4_wdp0c")
+
+[node name="Sphere_002" parent="PlayerAnimated/ATCPCharBody/RightArm/Skeleton3D" parent_id_path=PackedInt32Array(684921277, 513289151) index="1" unique_id=1300611783]
+instance_shader_parameters/_Elbow = Vector3(-0.82345974, -0.50739866, 0.25389123)
+instance_shader_parameters/_Endpoint = Vector3(0, 0, 0.375)
+instance_shader_parameters/_Hand = Vector3(-1.6800002, -1.0000001, 0.10000019)
+
+[node name="Sphere_004" parent="PlayerAnimated/ATCPCharBody/RightLeg/Skeleton3D" parent_id_path=PackedInt32Array(684921277, 1822059398) index="1" unique_id=697792513]
+instance_shader_parameters/_Elbow = Vector3(-0.13131183, 0.7523699, 0.64552057)
+instance_shader_parameters/_Endpoint = Vector3(0, 0, 0.37500006)
+instance_shader_parameters/_Hand = Vector3(-0.18373594, 0.024157763, 1.3288646)
+
+[node name="Sphere_002" parent="PlayerAnimated/ATCPCharBody/LeftArm/Skeleton3D" parent_id_path=PackedInt32Array(684921277, 1162849039) index="1" unique_id=703583818]
+instance_shader_parameters/_Elbow = Vector3(0.8233625, -0.5075634, 0.25387704)
+instance_shader_parameters/_Endpoint = Vector3(0, 0, 0.375)
+instance_shader_parameters/_Hand = Vector3(1.6800001, -1, 0.099999875)
+
+[node name="Sphere_004" parent="PlayerAnimated/ATCPCharBody/LeftLeg/Skeleton3D" parent_id_path=PackedInt32Array(684921277, 1002766145) index="1" unique_id=919747394]
+instance_shader_parameters/_Elbow = Vector3(-0.098572135, 0.7125924, 0.694619)
+instance_shader_parameters/_Endpoint = Vector3(8.546049e-07, 0, 0.37502867)
+instance_shader_parameters/_Hand = Vector3(-0.1724574, 0.02198869, 1.4140685)
+
+[editable path="PlayerAnimated"]
+[editable path="PlayerAnimated/ATCPCharBody"]
