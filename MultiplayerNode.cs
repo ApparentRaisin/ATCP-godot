@@ -12,6 +12,8 @@ public partial class MultiplayerNode : Node3D
 
 	[Export] MeshInstance3D bodyMesh;
 
+	[Export] public int thisPlayerID = -1, paintID = -1, last = -1;
+
 	bool isPlaying = true;
 	public void UpdatePosition(Vector3 newPosition, Vector3 newRotation)
 	{
@@ -27,7 +29,21 @@ public partial class MultiplayerNode : Node3D
 		bodyMesh.SetSurfaceOverrideMaterial(0, material);
 		PaintingController.instance.paintingMaterials.Add(material);
 		material?.SetShaderParameter("_CapturedTransforms", new Array<Transform3D>(thisTransforms));
+
+		
+		
     }
+
+    public override void _Process(double delta)
+	{
+		if(last != thisPlayerID)
+		{
+			GD.Print(Multiplayer.GetUniqueId() + " is adding " + thisPlayerID + " is paintID " + paintID);
+			NetworkManager.instance.AddPlayerNode(this, thisPlayerID);
+			last = thisPlayerID;
+		}
+	}
+
 
 	void OnChangeState()
 	{
@@ -41,6 +57,7 @@ public partial class MultiplayerNode : Node3D
 		}
 	}
 
+
 	public Transform3D CollectTransform()
 	{
 		Transform3D tempTrans = new Transform3D();
@@ -52,12 +69,13 @@ public partial class MultiplayerNode : Node3D
 
 	public void SetTransforms()
 	{
-		GD.Print(Multiplayer.GetUniqueId());
-		
 		for(int i = 0; i < 128; i ++)
 		{
-			thisTransforms[i] = PaintingController.instance.playerTransforms[i * 8 + Multiplayer.GetUniqueId()];
+			thisTransforms[i] = PaintingController.instance.playerTransforms[i * 8 + paintID];
 		}
+
+		//GD.Print("stored: " + thisTransforms[0].Basis);
+		//GD.Print("current: " + bodyMesh.GlobalTransform.Basis);
 
 		material?.SetShaderParameter("_CapturedTransforms", new Array<Transform3D>(thisTransforms));
 	}

@@ -17,10 +17,12 @@ public partial class NetworkManager : Node
 	public Dictionary<int, MultiplayerNode> players = new Dictionary<int, MultiplayerNode>();
 
 	public static bool isConnected = true;
-
+	
+	public int imageRefrence = 0;
+	int currentConnectedImageRefID = 0;
 	void OnPeerConnected(long id)
 	{
-		GD.Print(id);
+		GD.Print("connected id: " + id);
 		connectedReadyDictionary.Add(id,true);
 		if(Multiplayer.IsServer() == true)
 		{
@@ -32,14 +34,23 @@ public partial class NetworkManager : Node
 			RpcId(id, MethodName.FinishingSendImages_authority, null);
 
 			Node newMultiplayer = multiplayerNode.Instantiate();
+			currentConnectedImageRefID++;
+			((MultiplayerNode)newMultiplayer).thisPlayerID = (int)id;
+			((MultiplayerNode)newMultiplayer).paintID = currentConnectedImageRefID;
 			GetTree().CurrentScene.AddChild(newMultiplayer, true);
-			players.Add((int)id, newMultiplayer as MultiplayerNode);
+			//players.Add((int)id, newMultiplayer as MultiplayerNode);
 		}
 		
 		if(id == 1)
 		{
 			isConnected = true;
 		}
+
+	}
+
+	public void AddPlayerNode(MultiplayerNode node, int id)
+	{
+		players.Add((int)id, node);
 	}
 
 	public void SendDrawingImage(Image tex, int refrence)
@@ -125,7 +136,7 @@ public partial class NetworkManager : Node
 	{
 		if (Multiplayer.IsServer())
 		{
-			players[0].UpdatePosition(newPosition, newRotation);
+			players[Multiplayer.GetUniqueId()].UpdatePosition(newPosition, newRotation);
 		}
 		else
 		{
@@ -140,8 +151,10 @@ public partial class NetworkManager : Node
 		var server = GDExtensionBindgen.IrohServer.Start();
 		Multiplayer.MultiplayerPeer = server;
 		Node newMultiplayer = multiplayerNode.Instantiate();
+		((MultiplayerNode)newMultiplayer).thisPlayerID = Multiplayer.GetUniqueId();
+		((MultiplayerNode)newMultiplayer).paintID = currentConnectedImageRefID;
 		GetTree().CurrentScene.AddChild(newMultiplayer);
-		players.Add(0, newMultiplayer as MultiplayerNode);
+		//players.Add(Multiplayer.GetUniqueId(), newMultiplayer as MultiplayerNode);
 		EmitSignal("OnServerStart", null);
 		return server.ConnectionString();
 	}

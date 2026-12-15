@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dlxaol67mjmer" path="res://AnimatedCharacterController.cs" id="1_woyhd"]
 [ext_resource type="Script" uid="uid://cff53bb3h8mq" path="res://CharacterVisualsController.cs" id="1_yu4g6"]
 [ext_resource type="Material" uid="uid://d33avn0cgjy1k" path="res://Arm.tres" id="2_3du5s"]
+[ext_resource type="Material" uid="uid://bj8t1430kdbo3" path="res://Basic.tres" id="2_fw3g0"]
 [ext_resource type="Material" uid="uid://drr386o66rqu6" path="res://PaintingMaterialMoving.tres" id="4_fw3g0"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5vku8"]
@@ -81,6 +82,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.50103676, 1.2108045)
 [node name="Sphere_004" type="MeshInstance3D" parent="RightFoot" unique_id=606327197]
 transform = Transform3D(-100, -8.742278e-06, -4.371139e-06, 4.371139e-06, 1.9106854e-13, -100, 8.742278e-06, -100, 1.9106854e-13, 0, 0.05, 0)
 mesh = SubResource("ArrayMesh_fnvu5")
+surface_material_override/0 = ExtResource("2_fw3g0")
 
 [node name="LeftHand" type="Node3D" parent="." unique_id=1067714354]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 2.5, 0)
@@ -97,6 +99,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16418883, 1.0115829)
 [node name="Sphere_004" type="MeshInstance3D" parent="LeftFoot" unique_id=1657762530]
 transform = Transform3D(-100, -8.742267e-06, -4.371139e-06, 4.371139e-06, 1.9106854e-13, -100, 8.742278e-06, -100, 1.9106856e-13, 0, 0.005, 0)
 mesh = SubResource("ArrayMesh_fnvu5")
+surface_material_override/0 = ExtResource("2_fw3g0")
 
 [node name="ATCPCharBody" parent="." unique_id=665323150 node_paths=PackedStringArray("feet", "marker", "marker2", "footMarker") instance=ExtResource("1_pgftm")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0.5, 0)

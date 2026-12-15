@@ -129,6 +129,9 @@ data = PackedVector3Array(-6.414917, -0.18896484, 8.359802, -6.414917, -0.188964
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_ivycn"]
 data = PackedVector3Array(-1.466156, -2.2202148, 0.74632263, -1.466156, -2.2202148, -0.74632263, -1.466156, 2.2202148, -0.74632263, 1.466156, -2.2202148, -0.74632263, -1.466156, -2.2202148, -0.74632263, -1.466156, -2.2202148, 0.74632263, -1.466156, 2.2202148, -0.74632263, -1.466156, -2.2202148, -0.74632263, 1.466156, -2.2202148, -0.74632263, -1.466156, 2.2202148, -0.74632263, -1.466156, 2.2202148, 0.74632263, -1.466156, -2.2202148, 0.74632263, -1.466156, -2.2202148, 0.74632263, -1.466156, 2.2202148, 0.74632263, 1.466156, 2.2202148, 0.74632263, 1.466156, 2.2202148, 0.74632263, -1.466156, 2.2202148, 0.74632263, -1.466156, 2.2202148, -0.74632263, -1.466156, -2.2202148, 0.74632263, 1.466156, -2.2202148, 0.74632263, 1.466156, -2.2202148, -0.74632263, 1.466156, 2.2202148, 0.74632263, 1.466156, -2.2202148, 0.74632263, -1.466156, -2.2202148, 0.74632263, 1.466156, -2.2202148, -0.74632263, 1.466156, -2.2202148, 0.74632263, 1.466156, 2.2202148, 0.74632263, 1.466156, -2.2202148, -0.74632263, 1.466156, 2.2202148, -0.74632263, -1.466156, 2.2202148, -0.74632263, -1.466156, 2.2202148, -0.74632263, 1.466156, 2.2202148, -0.74632263, 1.466156, 2.2202148, 0.74632263, 1.466156, 2.2202148, 0.74632263, 1.466156, 2.2202148, -0.74632263, 1.466156, -2.2202148, -0.74632263)
 
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_q080f"]
+data = PackedVector3Array(-3.024643, -2.2202148, 0.74632263, -3.024643, -2.2202148, -0.74632263, -3.024643, 2.2202148, -0.74632263, 3.024643, -2.2202148, -0.74632263, -3.024643, -2.2202148, -0.74632263, -3.024643, -2.2202148, 0.74632263, -3.024643, 2.2202148, -0.74632263, -3.024643, -2.2202148, -0.74632263, 3.024643, -2.2202148, -0.74632263, -3.024643, 2.2202148, -0.74632263, -3.024643, 2.2202148, 0.74632263, -3.024643, -2.2202148, 0.74632263, -3.024643, -2.2202148, 0.74632263, -3.024643, 2.2202148, 0.74632263, 3.024643, 2.2202148, 0.74632263, 3.024643, 2.2202148, 0.74632263, -3.024643, 2.2202148, 0.74632263, -3.024643, 2.2202148, -0.74632263, -3.024643, -2.2202148, 0.74632263, 3.024643, -2.2202148, 0.74632263, 3.024643, -2.2202148, -0.74632263, 3.024643, 2.2202148, 0.74632263, 3.024643, -2.2202148, 0.74632263, -3.024643, -2.2202148, 0.74632263, 3.024643, -2.2202148, -0.74632263, 3.024643, -2.2202148, 0.74632263, 3.024643, 2.2202148, 0.74632263, 3.024643, -2.2202148, -0.74632263, 3.024643, 2.2202148, -0.74632263, -3.024643, 2.2202148, -0.74632263, -3.024643, 2.2202148, -0.74632263, 3.024643, 2.2202148, -0.74632263, 3.024643, 2.2202148, 0.74632263, 3.024643, 2.2202148, 0.74632263, 3.024643, 2.2202148, -0.74632263, 3.024643, -2.2202148, -0.74632263)
+
 [node name="Test" type="Node3D" unique_id=216118563]
 
 [node name="DepthCapture" type="SubViewport" parent="." unique_id=125081292]
@@ -1402,6 +1405,32 @@ surface_material_override/0 = ExtResource("9_q080f")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Scene/AnimatedObjectParent/AnimatableBody3D" unique_id=1997854056]
 shape = SubResource("BoxShape3D_dqxiu")
 
+[node name="AnimatedObjectParent2" type="Node3D" parent="Scene" unique_id=1320013606 node_paths=PackedStringArray("animatedObjectMesh", "animatedBody")]
+transform = Transform3D(1.875, 0, 0, 0, 1.875, 0, 0, 0, 1.875, 2.6282728, -0.6241287, -7.420022)
+script = ExtResource("42_r51hy")
+animatedObjectMesh = NodePath("AnimatableBody3D/MeshInstance3D")
+animatedBody = NodePath("AnimatableBody3D")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Scene/AnimatedObjectParent2" unique_id=300503992]
+reset_on_save = false
+root_motion_local = true
+callback_mode_process = 0
+callback_mode_method = 1
+libraries/ = SubResource("AnimationLibrary_nq4wj")
+autoplay = &"Spin"
+
+[node name="AnimatableBody3D" type="AnimatableBody3D" parent="Scene/AnimatedObjectParent2" unique_id=1254420019]
+transform = Transform3D(-0.99999994, 0, -8.742277e-08, 0, 0.99999994, 0, 8.742277e-08, 0, -0.99999994, 0, 0, 0)
+sync_to_physics = false
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Scene/AnimatedObjectParent2/AnimatableBody3D" unique_id=1972485890]
+layers = 7
+mesh = SubResource("SphereMesh_iaxgj")
+surface_material_override/0 = ExtResource("9_q080f")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scene/AnimatedObjectParent2/AnimatableBody3D" unique_id=363589501]
+shape = SubResource("BoxShape3D_dqxiu")
+
 [node name="StaticBody3D" type="StaticBody3D" parent="Scene" unique_id=760803741]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3548584, -1.4567628, -1.7333374)
 collision_layer = 7
@@ -1416,7 +1445,7 @@ material = ExtResource("4_aq4fw")
 shape = SubResource("ConcavePolygonShape3D_myinc")
 
 [node name="StaticBody3D2" type="StaticBody3D" parent="Scene" unique_id=2135025108]
-transform = Transform3D(0.6772426, 0, -0.7357598, 0, 1, 0, 0.7357598, 0, 0.6772426, -4.167409, -1.4567628, -3.3126078)
+transform = Transform3D(0.85399085, 0, 0.52028805, 0, 1, 0, -0.52028805, 0, 0.85399085, -3.5894408, -1.4567628, -6.771357)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="Scene/StaticBody3D2" unique_id=296879231]
 transform = Transform3D(0.9999447, -0.008733098, 0.005865711, 0.00865999, 0.9998859, 0.012377563, -0.0059731193, -0.012326089, 0.9999062, -0.993423, 2.0017624, -1.696799)
@@ -1427,3 +1456,94 @@ material = ExtResource("4_aq4fw")
 [node name="CSGBakedCollisionShape3D" type="CollisionShape3D" parent="Scene/StaticBody3D2" unique_id=536442515]
 transform = Transform3D(0.9999447, -0.008733098, 0.005865711, 0.00865999, 0.9998859, 0.012377563, -0.0059731193, -0.012326089, 0.9999062, -0.993423, 2.0017624, -1.696799)
 shape = SubResource("ConcavePolygonShape3D_ivycn")
+
+[node name="StaticBody3D5" type="StaticBody3D" parent="Scene" unique_id=762485838]
+transform = Transform3D(0.89498746, 0, -0.4460913, 0, 1, 0, 0.4460913, 0, 0.89498746, 0.6406436, 2.6703215, -6.847289)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Scene/StaticBody3D5" unique_id=92758410]
+transform = Transform3D(0.9999447, -0.008733098, 0.005865711, 0.00865999, 0.9998859, 0.012377563, -0.0059731193, -0.012326089, 0.9999062, -0.993423, 2.0017624, -1.696799)
+layers = 7
+size = Vector3(2.932312, 4.4404297, 1.4926453)
+material = ExtResource("4_aq4fw")
+
+[node name="CSGBakedCollisionShape3D" type="CollisionShape3D" parent="Scene/StaticBody3D5" unique_id=712325206]
+transform = Transform3D(0.9999447, -0.008733098, 0.005865711, 0.00865999, 0.9998859, 0.012377563, -0.0059731193, -0.012326089, 0.9999062, -0.993423, 2.0017624, -1.696799)
+shape = SubResource("ConcavePolygonShape3D_ivycn")
+
+[node name="StaticBody3D3" type="StaticBody3D" parent="Scene" unique_id=1154022210]
+transform = Transform3D(0.9780216, 0, -0.20850345, 0, 1, 0, 0.20850345, 0, 0.9780216, -2.3074183, -1.4567628, -6.8354363)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Scene/StaticBody3D3" unique_id=1298136896]
+transform = Transform3D(0.9999447, -0.008733097, 0.0058657974, 0.00865999, 0.9998859, 0.012377563, -0.0059731454, -0.012326083, 0.9999062, 0.5649779, 2.0152588, -1.7061086)
+layers = 7
+size = Vector3(6.049286, 4.4404297, 1.4926453)
+material = ExtResource("4_aq4fw")
+
+[node name="CSGBakedCollisionShape3D" type="CollisionShape3D" parent="Scene/StaticBody3D3" unique_id=585525983]
+transform = Transform3D(0.9999447, -0.008733097, 0.0058657974, 0.00865999, 0.9998859, 0.012377563, -0.0059731454, -0.012326083, 0.9999062, 0.5649779, 2.0152588, -1.7061086)
+shape = SubResource("ConcavePolygonShape3D_q080f")
+
+[node name="StaticBody3D4" type="StaticBody3D" parent="Scene" unique_id=393906605]
+transform = Transform3D(0.9904595, 0, 0.13780442, 0, 1, 0, -0.13780442, 0, 0.9904595, -3.8015237, 2.5369506, -7.352105)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Scene/StaticBody3D4" unique_id=161196007]
+transform = Transform3D(0.9999447, -0.008733097, 0.0058657974, 0.00865999, 0.9998859, 0.012377563, -0.0059731454, -0.012326083, 0.9999062, 0.5649779, 2.0152588, -1.7061086)
+layers = 7
+size = Vector3(6.049286, 4.4404297, 1.4926453)
+material = ExtResource("4_aq4fw")
+
+[node name="CSGBakedCollisionShape3D" type="CollisionShape3D" parent="Scene/StaticBody3D4" unique_id=1758961737]
+transform = Transform3D(0.9999447, -0.008733097, 0.0058657974, 0.00865999, 0.9998859, 0.012377563, -0.0059731454, -0.012326083, 0.9999062, 0.5649779, 2.0152588, -1.7061086)
+shape = SubResource("ConcavePolygonShape3D_q080f")
+
+[node name="StaticBody3D6" type="StaticBody3D" parent="Scene" unique_id=678913190]
+transform = Transform3D(-0.35549772, 0, 0.9346771, 0, 1, 0, -0.9346771, 0, -0.35549772, -6.5037246, -1.4567629, -3.354353)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Scene/StaticBody3D6" unique_id=444838165]
+transform = Transform3D(0.9999447, -0.008733098, 0.005865711, 0.00865999, 0.9998859, 0.012377563, -0.0059731193, -0.012326089, 0.9999062, -0.993423, 2.0017624, -1.696799)
+layers = 7
+size = Vector3(2.932312, 4.4404297, 1.4926453)
+material = ExtResource("4_aq4fw")
+
+[node name="CSGBakedCollisionShape3D" type="CollisionShape3D" parent="Scene/StaticBody3D6" unique_id=664189417]
+transform = Transform3D(0.9999447, -0.008733098, 0.005865711, 0.00865999, 0.9998859, 0.012377563, -0.0059731193, -0.012326089, 0.9999062, -0.993423, 2.0017624, -1.696799)
+shape = SubResource("ConcavePolygonShape3D_ivycn")
+
+[node name="StaticBody3D7" type="StaticBody3D" parent="Scene" unique_id=1636691040]
+transform = Transform3D(0.6021049, 0, 0.798417, 0, 1, 0, -0.798417, 0, 0.6021049, -5.805502, 2.6703215, -7.5271063)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Scene/StaticBody3D7" unique_id=106027568]
+transform = Transform3D(0.9999447, -0.008733098, 0.005865711, 0.00865999, 0.9998859, 0.012377563, -0.0059731193, -0.012326089, 0.9999062, -0.993423, 2.0017624, -1.696799)
+layers = 7
+size = Vector3(2.932312, 4.4404297, 1.4926453)
+material = ExtResource("4_aq4fw")
+
+[node name="CSGBakedCollisionShape3D" type="CollisionShape3D" parent="Scene/StaticBody3D7" unique_id=978838668]
+transform = Transform3D(0.9999447, -0.008733098, 0.005865711, 0.00865999, 0.9998859, 0.012377563, -0.0059731193, -0.012326089, 0.9999062, -0.993423, 2.0017624, -1.696799)
+shape = SubResource("ConcavePolygonShape3D_ivycn")
+
+[node name="StaticBody3D8" type="StaticBody3D" parent="Scene" unique_id=1753361525]
+transform = Transform3D(0.38368756, 0, 0.923463, 0, 1, 0, -0.923463, 0, 0.38368756, -6.3324876, -1.4567629, -4.6265035)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Scene/StaticBody3D8" unique_id=1545185390]
+transform = Transform3D(0.9999447, -0.008733097, 0.0058657974, 0.00865999, 0.9998859, 0.012377563, -0.0059731454, -0.012326083, 0.9999062, 0.5649779, 2.0152588, -1.7061086)
+layers = 7
+size = Vector3(6.049286, 4.4404297, 1.4926453)
+material = ExtResource("4_aq4fw")
+
+[node name="CSGBakedCollisionShape3D" type="CollisionShape3D" parent="Scene/StaticBody3D8" unique_id=1729803646]
+transform = Transform3D(0.9999447, -0.008733097, 0.0058657974, 0.00865999, 0.9998859, 0.012377563, -0.0059731454, -0.012326083, 0.9999062, 0.5649779, 2.0152588, -1.7061086)
+shape = SubResource("ConcavePolygonShape3D_q080f")
+
+[node name="StaticBody3D9" type="StaticBody3D" parent="Scene" unique_id=2144869216]
+transform = Transform3D(0.045481607, 0, 0.99896514, 0, 1, 0, -0.99896514, 0, 0.045481607, -7.113446, 2.5369506, -3.2519493)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Scene/StaticBody3D9" unique_id=1186002493]
+transform = Transform3D(0.9999447, -0.008733097, 0.0058657974, 0.00865999, 0.9998859, 0.012377563, -0.0059731454, -0.012326083, 0.9999062, 0.5649779, 2.0152588, -1.7061086)
+layers = 7
+size = Vector3(6.049286, 4.4404297, 1.4926453)
+material = ExtResource("4_aq4fw")
+
+[node name="CSGBakedCollisionShape3D" type="CollisionShape3D" parent="Scene/StaticBody3D9" unique_id=1035101905]
+transform = Transform3D(0.9999447, -0.008733097, 0.0058657974, 0.00865999, 0.9998859, 0.012377563, -0.0059731454, -0.012326083, 0.9999062, 0.5649779, 2.0152588, -1.7061086)
+shape = SubResource("ConcavePolygonShape3D_q080f")

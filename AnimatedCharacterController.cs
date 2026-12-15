@@ -97,7 +97,7 @@ public partial class AnimatedCharacterController : Node3D
 
 		if((feet[1].GlobalPosition*new Vector3(1,0,1) - feet[0].GlobalPosition*new Vector3(1,0,1)).Length() < feetSpread)
 		{
-			GD.Print("spread");
+			//GD.Print("spread");
 			current = 0;
 			if((GlobalPosition*new Vector3(1,0,1) - feet[1].GlobalPosition*new Vector3(1,0,1)).Length() <= (GlobalPosition*new Vector3(1,0,1) - feet[0].GlobalPosition*new Vector3(1,0,1)).Length())
 			{

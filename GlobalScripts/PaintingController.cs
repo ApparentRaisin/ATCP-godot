@@ -222,7 +222,6 @@ public partial class PaintingController : Node
 			mat.SetShaderParameter("_CurrentDrawingTexture", currentDrawingTexture);
 		}
 
-		GD.Print(activeAnimatedTransform.Count);
 		for(int i = 0; i < activeAnimatedTransform.Count; i++)
 		{
 			animatedTransforms[(currentCamera*80) + i] = activeAnimatedTransform[i].CollectTransform();
@@ -230,7 +229,7 @@ public partial class PaintingController : Node
 
 		foreach(int key in NetworkManager.instance.players.Keys)
 		{
-			playerTransforms[(currentCamera*8) + key] = NetworkManager.instance.players[key].CollectTransform();
+			playerTransforms[(currentCamera*8) + NetworkManager.instance.players[key].paintID] = NetworkManager.instance.players[key].CollectTransform();
 		}
 
 		currentCamera++;
@@ -341,7 +340,6 @@ public partial class PaintingController : Node
 	}
 	public void UpdateMaterials()
 	{
-		GD.Print(animatedTransforms.Length);
 		foreach(ShaderMaterial mat in paintingMaterials)
 		{
 			mat.SetShaderParameter("_CameraTextureArray", currentSceneTextures);
@@ -415,14 +413,17 @@ public partial class PaintingController : Node
 		tex.SetPixel(1,10,EncodeFloatRGBA((transform.Origin.Y+100f)/200f));
 		tex.SetPixel(1,11,EncodeFloatRGBA((transform.Origin.Z+100f)/200f));
 
-		GD.Print(animatedTransforms[(imageRef) * 80].Basis);
+		
 		for(int i = 0; i < 80; i++)
 		{
 			EncodeTransform((imageRef) * 80 + i, (imageRef) * 80 + i - (currentDrawingRef * 80), animatedTransforms, tex, 0);
 		}
 
+		//GD.Print("Encode " + Multiplayer.GetUniqueId() + ": " +  DecodeTransform(tex,0,0));
+
 		for(int i = 0; i < 8; i++)
 		{
+			
 			EncodeTransform((imageRef) * 8 + i, i, playerTransforms, tex, 1);
 		}
 	}
@@ -497,14 +498,18 @@ public partial class PaintingController : Node
 		projections[currentCamera] = (tempProjection);
 		
 		transforms[currentCamera] = (tempTrans);
+
+		
 		for(int i = 0; i < 80; i++)
 		{
 			animatedTransforms[(currentCamera * 80) + i] = DecodeTransform(tex,i,0);
+			//GD.Print("Decode " + Multiplayer.GetUniqueId() + ": " + animatedTransforms[(currentCamera * 80) + i]);
 		}
 
 		for(int i = 0; i < 8; i++)
 		{
 			playerTransforms[(currentCamera * 8) + i] = DecodeTransform(tex,i,1);
+			
 		}
 
 		currentSceneTextures.UpdateLayer(tex, currentCamera);
@@ -556,11 +561,21 @@ public partial class PaintingController : Node
 			currentCamera = textRef+1;
 		}
 
+		//GD.Print("Decode " + Multiplayer.GetUniqueId() + ": " + animatedTransforms[0]);
 		for(int i = 0; i < 80; i++)
 		{
-			//animatedTransforms[(currentCamera * 80) + i] = DecodeTransform(tex,i);
+			animatedTransforms[(textRef * 80) + i] = DecodeTransform(tex,i,0);
+			//
 		}
-		GD.Print("current count " + currentCamera);
+
+		for(int i = 0; i < 8; i++)
+		{
+			playerTransforms[(textRef * 8) + i] = DecodeTransform(tex,i,1);
+			
+		}
+
+		GD.Print("Decode " + Multiplayer.GetUniqueId() + ": " + playerTransforms[0]);
+		
 		SendCameraDataToShader("_TextureData", false);
 		UpdateMaterials();
 	}

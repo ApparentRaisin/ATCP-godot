@@ -11,21 +11,14 @@ public partial class SpawnController : MultiplayerSpawner
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		Multiplayer.PeerConnected += OnPeerConnected;
-		NetworkManager.instance.OnServerStart += OnServerStart;
+		//Multiplayer.PeerConnected += OnPeerConnected;
+		//NetworkManager.instance.OnServerStart += OnServerStart;
+		Spawned += OnSpawn;
 	}
 
-	void OnServerStart()
+	void OnSpawn(Node test)
 	{
-		//var m = multi.Instantiate();
-		//m.Name = "MultiPLayer_1";
-		//GetTree().CurrentScene.AddChild(m);
-		
-	}
-
-	void OnPeerConnected(long id)
-	{
-		
+		GD.Print("Spawned Node with ID: " + ((MultiplayerNode)test).thisPlayerID);
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
