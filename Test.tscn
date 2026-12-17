@@ -44,6 +44,7 @@
 [ext_resource type="Script" uid="uid://bbkvu4kwtndu7" path="res://SpawnController.cs" id="40_ifirh"]
 [ext_resource type="PackedScene" uid="uid://dpxonwqq870ba" path="res://MultiplayerController.tscn" id="41_ifirh"]
 [ext_resource type="Script" uid="uid://cr3auu0ab03m3" path="res://AnimatedNode.cs" id="42_r51hy"]
+[ext_resource type="PackedScene" uid="uid://boyjfvroaj5ou" path="res://SolidColorTestObject.fbx" id="45_pgodg"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_dqxiu"]
 
@@ -131,6 +132,9 @@ data = PackedVector3Array(-1.466156, -2.2202148, 0.74632263, -1.466156, -2.22021
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_q080f"]
 data = PackedVector3Array(-3.024643, -2.2202148, 0.74632263, -3.024643, -2.2202148, -0.74632263, -3.024643, 2.2202148, -0.74632263, 3.024643, -2.2202148, -0.74632263, -3.024643, -2.2202148, -0.74632263, -3.024643, -2.2202148, 0.74632263, -3.024643, 2.2202148, -0.74632263, -3.024643, -2.2202148, -0.74632263, 3.024643, -2.2202148, -0.74632263, -3.024643, 2.2202148, -0.74632263, -3.024643, 2.2202148, 0.74632263, -3.024643, -2.2202148, 0.74632263, -3.024643, -2.2202148, 0.74632263, -3.024643, 2.2202148, 0.74632263, 3.024643, 2.2202148, 0.74632263, 3.024643, 2.2202148, 0.74632263, -3.024643, 2.2202148, 0.74632263, -3.024643, 2.2202148, -0.74632263, -3.024643, -2.2202148, 0.74632263, 3.024643, -2.2202148, 0.74632263, 3.024643, -2.2202148, -0.74632263, 3.024643, 2.2202148, 0.74632263, 3.024643, -2.2202148, 0.74632263, -3.024643, -2.2202148, 0.74632263, 3.024643, -2.2202148, -0.74632263, 3.024643, -2.2202148, 0.74632263, 3.024643, 2.2202148, 0.74632263, 3.024643, -2.2202148, -0.74632263, 3.024643, 2.2202148, -0.74632263, -3.024643, 2.2202148, -0.74632263, -3.024643, 2.2202148, -0.74632263, 3.024643, 2.2202148, -0.74632263, 3.024643, 2.2202148, 0.74632263, 3.024643, 2.2202148, 0.74632263, 3.024643, 2.2202148, -0.74632263, 3.024643, -2.2202148, -0.74632263)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sj8ik"]
+albedo_texture = ExtResource("3_q080f")
 
 [node name="Test" type="Node3D" unique_id=216118563]
 
@@ -1547,3 +1551,11 @@ material = ExtResource("4_aq4fw")
 [node name="CSGBakedCollisionShape3D" type="CollisionShape3D" parent="Scene/StaticBody3D9" unique_id=1035101905]
 transform = Transform3D(0.9999447, -0.008733097, 0.0058657974, 0.00865999, 0.9998859, 0.012377563, -0.0059731454, -0.012326083, 0.9999062, 0.5649779, 2.0152588, -1.7061086)
 shape = SubResource("ConcavePolygonShape3D_q080f")
+
+[node name="SolidColorTestObject" parent="." unique_id=919368294 instance=ExtResource("45_pgodg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.393502, 0, 11.795197)
+
+[node name="building_A" parent="SolidColorTestObject" index="0" unique_id=85438361]
+surface_material_override/0 = SubResource("StandardMaterial3D_sj8ik")
+
+[editable path="SolidColorTestObject"]

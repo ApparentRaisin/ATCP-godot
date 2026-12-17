@@ -38,6 +38,13 @@ float get_linear_depth(vec2 uv) {
 	return -view.z;
 }
 
+vec4 get_color(ivec2 uv){
+	vec4 color = imageLoad(color_image, uv);
+	float v = floor(color.x * 255.);
+	ivec2 lookupUV = ivec2(vec2(mod(v,16.), floor(v / 15.)) * 32. + 16.);
+	return imageLoad(lookup_color, lookupUV);
+}
+
 // The code we want to execute in each invocation
 void main() {
 	ivec2 uv = ivec2(gl_GlobalInvocationID.xy);
@@ -75,10 +82,15 @@ void main() {
 	float outline = length(abs(normal)) + abs(depth) * diff;
 	vec4 outlineVec = vec4(abs(outline) > 0.1 ? 1. : 0. );
 	// Read from our color buffer.
-	vec4 color = imageLoad(color_image, uv);
-	float v = floor(color.x * 255.);
-	ivec2 lookupUV = ivec2(vec2(mod(v,16.), floor(v / 15.)) * 32. + 16.);
-	vec4 final = imageLoad(lookup_color, lookupUV);
+
+	
+	vec4 final = get_color(uv);
+	final += get_color(uv + ivec2(3,0));
+	final += get_color(uv + ivec2(-3,0));
+	final += get_color(uv + ivec2(0,-3));
+	final += get_color(uv + ivec2(0,-3));
+
+	final /= vec4(5.,5.,5.,5.);
 	
 	ivec2 uv2 = ivec2(uv / 2);
 	if (uv2.x >= size.x || uv2.y >= size.y) {
