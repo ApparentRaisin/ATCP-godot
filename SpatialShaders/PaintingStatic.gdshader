@@ -46,10 +46,19 @@ float hash13(vec3 p3)
 	return fract((p3.x + p3.y) * p3.z);
 }
 
+float hash12(vec2 p)
+{
+	vec3 p3  = fract(vec3(p.xyx) * .1031);
+	p3 += dot(p3, p3.yzx + 33.33);
+	return fract((p3.x + p3.y) * p3.z);
+}
+
+
 void fragment() {
 	// Called for every pixel the material is visible on.
 	vec4 outColor = vec4(0.05859375,0,0,0); //This is white in the color lookup!
 	
+	float uvColor = hash12(floor(UV*16.));
 	
 	for(int i = 0; i < _TexCount; i++){
 		if(i == _CurrentTextureRefrence){
@@ -80,6 +89,6 @@ void fragment() {
 			outColor = mix(outColor, vec4(currentTex.z, currentTex.w, 0, 1), (currentTex.w > outColor.g ? 1. : 0.) * depthV);
 		}
 	}
-	
+	outColor.z = uvColor;
 	ALBEDO = outColor.xyz;//max(outColor.xyz, fwidth(outColor.xyz));
 }

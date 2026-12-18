@@ -50,10 +50,18 @@ float hash13(vec3 p3)
 	return fract((p3.x + p3.y) * p3.z);
 }
 
+float hash12(vec2 p)
+{
+	vec3 p3  = fract(vec3(p.xyx) * .1031);
+	p3 += dot(p3, p3.yzx + 33.33);
+	return fract((p3.x + p3.y) * p3.z);
+}
+
 void fragment() {
 	// Called for every pixel the material is visible on.
 	vec4 outColor = vec4(0.05859375,0,0,0); //This is white in the color lookup!
 	
+	float uvColor = hash12(floor(UV*16.));
 	
 	for(int i = 0; i < _TexCount; i++){
 		if(i == _CurrentTextureRefrence){
@@ -77,7 +85,7 @@ void fragment() {
 			highp float depth = decode_float(c.xy);
 			highp float linear_depth = 1. / ((depth * (1./0.05 - 1./4000.)) + (1./4000.));
 			float depthV = linear_depth - screenPosition.z  > 0. ? 1. : 0.;
-			outColor = mix(outColor, vec4(c.z, c.w, 1, 1), (c.w > outColor.g ? 1. : 0.) * depthV * vDot);
+			outColor = mix(outColor, vec4(c.z, c.w, 0, 1), (c.w > outColor.g ? 1. : 0.) * depthV * vDot);
 		}
 		else
 		{
@@ -94,9 +102,9 @@ void fragment() {
 			
 			float vDot = (_TextureData_Projection[i] * _TextureData_Transform[i] * (INV_VIEW_MATRIX * vec4(NORMAL, 0.0))).z < 0. ? 1. : 0.;
 			
-			outColor = mix(outColor, vec4(currentTex.z, currentTex.w, 1, 1), (currentTex.w > outColor.g ? 1. : 0.) * depthV * vDot);
+			outColor = mix(outColor, vec4(currentTex.z, currentTex.w, 0, 1), (currentTex.w > outColor.g ? 1. : 0.) * depthV * vDot);
 		}
 	}
-	
+	outColor.z = uvColor;
 	ALBEDO = outColor.xyz;//max(outColor.xyz, fwidth(outColor.xyz));
 }

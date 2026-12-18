@@ -7,8 +7,8 @@ using System.Collections.Generic;
 public partial class FinalCompositorEffect : CompositorEffect
 {
     public RenderingDevice rd;
-    public Rid shader;
-    public Rid pipeline;
+    public Rid shader, shaderCopy;
+    public Rid pipeline, copyPipeline;
     public Rid depthSampler, normalSampler, colorSampler;
     public Rid colorLookupImageRID;
     [Export] public Texture2D colorLookup;
@@ -33,6 +33,11 @@ public partial class FinalCompositorEffect : CompositorEffect
             {
                 rd.FreeRid(shader);
             }
+
+            if (shaderCopy.IsValid)
+            {
+                rd.FreeRid(shaderCopy);
+            }
         }
     }
 
@@ -52,6 +57,11 @@ public partial class FinalCompositorEffect : CompositorEffect
 
         shader = rd.ShaderCreateFromSpirV(shaderSpriv);
 
+        shaderFile = GD.Load<RDShaderFile>("res://Compositor/GLSLCopy.glsl");
+        shaderSpriv = shaderFile.GetSpirV();
+
+        shaderCopy = rd.ShaderCreateFromSpirV(shaderSpriv);
+
         if (shader.IsValid)
         {
             pipeline = rd.ComputePipelineCreate(shader);
@@ -61,6 +71,11 @@ public partial class FinalCompositorEffect : CompositorEffect
             colorLookupImageRID = rd.SamplerCreate(new RDSamplerState());
             if(PaintingController.instance != null)
                 colorLookup = PaintingController.instance.colorLookup;
+        }
+
+        if (shaderCopy.IsValid)
+        {
+            copyPipeline = rd.ComputePipelineCreate(shaderCopy);
         }
     }
 
@@ -92,6 +107,8 @@ public partial class FinalCompositorEffect : CompositorEffect
             if(renderSceneBuffers != null)
             {
                 Vector2I size = renderSceneBuffers.GetInternalSize();
+                uint usageBits = (int)RenderingDevice.TextureUsageBits.SamplingBit | (int)RenderingDevice.TextureUsageBits.StorageBit;
+                Rid copyTex = renderSceneBuffers.CreateTexture("FinalEffect", "_CopyTexture", RenderingDevice.DataFormat.R8G8B8A8Snorm,usageBits, RenderingDevice.TextureSamples.Samples1, size, 1,0,true,false);
 
                 if(size.X == 0 && size.Y == 0)
                 {
@@ -115,9 +132,18 @@ public partial class FinalCompositorEffect : CompositorEffect
 
                 var pushConstantBytes = byteList.ToArray();
 
+                byteList = new List<byte>();
+
+                pushConstant = new float[] 
+                {size.X, size.Y, 0, 0,};
+
+                Array.ForEach(pushConstant, c => byteList.AddRange( BitConverter.GetBytes( c ) ));
+
+                var copyConstantBytes = byteList.ToArray();
+
                 int viewCount = (int) renderSceneBuffers.GetViewCount();
 
-                //colorLookupImage = colorLookup.GetImage();
+                //colorLookupImage = colorLookup.GetImage(shaderCopy,;
 
                 for(int i = 0; i < viewCount; i++)
                 {
@@ -125,10 +151,28 @@ public partial class FinalCompositorEffect : CompositorEffect
 
                     Rid inputImage = renderSceneBuffers.GetColorLayer(view);
 
+                    Rid copyTexImage = renderSceneBuffers.GetTextureSlice("FinalEffect", "_CopyTexture", view, 0, 1, 1);
+
                     var colorUniform = new RDUniform();
                     colorUniform.UniformType = RenderingDevice.UniformType.Image;
                     colorUniform.Binding = 0;
                     colorUniform.AddId(inputImage);
+
+                    var copyUniform = new RDUniform();
+                    copyUniform.UniformType = RenderingDevice.UniformType.Image;
+                    copyUniform.Binding = 1;
+                    copyUniform.AddId(copyTexImage);
+
+                    var uniformSet = UniformSetCacheRD.GetCache(shaderCopy, 0, new Godot.Collections.Array<RDUniform>(){colorUniform, copyUniform});
+
+                    var computeList = rd.ComputeListBegin();
+                    rd.ComputeListBindComputePipeline(computeList, copyPipeline);
+                    rd.ComputeListBindUniformSet(computeList, uniformSet, 0);
+                    rd.ComputeListSetPushConstant(computeList, copyConstantBytes, (uint)copyConstantBytes.Length);
+                    rd.ComputeListDispatch(computeList, (uint)xGroups, (uint)yGroups, (uint)zGroups);
+                    rd.ComputeListEnd();
+
+                    rd.FreeRid(uniformSet);
 
                     var depthUniform = new RDUniform();
                     depthUniform.UniformType = RenderingDevice.UniformType.SamplerWithTexture;
@@ -140,7 +184,7 @@ public partial class FinalCompositorEffect : CompositorEffect
                     colorTextUniform.UniformType = RenderingDevice.UniformType.SamplerWithTexture;
                     colorTextUniform.Binding = 4;
                     colorTextUniform.AddId(colorSampler);
-                    colorTextUniform.AddId(renderSceneBuffers.GetColorLayer(view));
+                    colorTextUniform.AddId(copyTexImage);
 
                     var normalUniform = new RDUniform();
                     normalUniform.UniformType = RenderingDevice.UniformType.SamplerWithTexture;
@@ -154,9 +198,9 @@ public partial class FinalCompositorEffect : CompositorEffect
                     lookupUniform.Binding = 3;
                     lookupUniform.AddId(colorLookupImageRID);
 
-                    var uniformSet = UniformSetCacheRD.GetCache(shader, 0, new Godot.Collections.Array<RDUniform>(){colorUniform, depthUniform, normalUniform, lookupUniform, colorTextUniform});
+                    uniformSet = UniformSetCacheRD.GetCache(shader, 0, new Godot.Collections.Array<RDUniform>(){colorUniform, depthUniform, normalUniform, lookupUniform, colorTextUniform});
 
-                    var computeList = rd.ComputeListBegin();
+                    computeList = rd.ComputeListBegin();
                     rd.ComputeListBindComputePipeline(computeList, pipeline);
                     rd.ComputeListBindUniformSet(computeList, uniformSet, 0);
                     rd.ComputeListSetPushConstant(computeList, pushConstantBytes, (uint)pushConstantBytes.Length);

@@ -38,9 +38,9 @@ float get_linear_depth(vec2 uv) {
 	return -view.z;
 }
 
-vec4 get_color(ivec2 uv){
-	vec4 color = imageLoad(color_image, uv);
-	float v = floor(color.x * 255.);
+vec4 get_color(float value){
+	
+	float v = floor(value * 255.);
 	ivec2 lookupUV = ivec2(vec2(mod(v,16.), floor(v / 15.)) * 32. + 16.);
 	return imageLoad(lookup_color, lookupUV);
 }
@@ -57,6 +57,10 @@ void main() {
 
 	// Prevent reading/writing out of bounds.
 	if (uv.x >= size.x || uv.y >= size.y) {
+		return;
+	}
+
+	if(uv_normalized.x >= 1){
 		return;
 	}
 
@@ -78,19 +82,23 @@ void main() {
     ray.z = 1;
 
 	float diff = dot(ray,get_normal_roughness(uv_normalized).xyz);
+	float colorOutline = 0.;
+	
 
-	float outline = length(abs(normal)) + abs(depth) * diff;
-	vec4 outlineVec = vec4(abs(outline) > 0.1 ? 1. : 0. );
+	colorOutline = abs(texture(color_texture, uv_normalized + vec2(_Step,0.) * texel).z - texture(color_texture, uv_normalized + vec2(-_Step,0.) * texel).z);
+	colorOutline += abs(texture(color_texture, uv_normalized + vec2(0., _Step) * texel).z - texture(color_texture, uv_normalized + vec2(0.,-_Step) * texel).z);
+	colorOutline = colorOutline > 0.01 ? 1. : 0.;
+
+	float outline = colorOutline + length(abs(normal)) + abs(depth) * diff;
+	//outline += colorOutline;
+	vec4 outlineVec = vec4((outline) > 0.1 ? 1. : 0. );
+	//outlineVec.w = 1;
 	// Read from our color buffer.
 
+	vec4 color = imageLoad(color_image, uv);
+	vec4 final = get_color(color.x);
 	
-	vec4 final = get_color(uv);
-	final += get_color(uv + ivec2(3,0));
-	final += get_color(uv + ivec2(-3,0));
-	final += get_color(uv + ivec2(0,-3));
-	final += get_color(uv + ivec2(0,-3));
-
-	final /= vec4(5.,5.,5.,5.);
+	
 	
 	ivec2 uv2 = ivec2(uv / 2);
 	if (uv2.x >= size.x || uv2.y >= size.y) {

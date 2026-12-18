@@ -24,7 +24,7 @@ NetworkManager="*uid://cnfwunv0krill"
 [display]
 
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
+window/vsync/vsync_mode=0
 
 [dotnet]
 
@@ -303,3 +303,8 @@ MiddleClick={
 [physics]
 
 3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0
+textures/canvas_textures/default_texture_repeat=1
