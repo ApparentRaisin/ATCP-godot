@@ -65,13 +65,26 @@ void main() {
 	}
 
 	const float _Step = 0.5;
+	float depth = 0.;
+	vec4 normal = vec4(0.);
+	float colorOutline = 0.;
 
+
+	for(float x = 0; x <= 1; x++)
+	{
+		for(float y = 0; y <= 1; y++)
+		{
+			depth += abs(get_linear_depth(uv_normalized + vec2(x - 0.5,y - 0.5) * texel) - get_linear_depth(uv_normalized + vec2(-x + 0.5,-y + 0.5) * texel));
+			normal += abs(get_normal_roughness(uv_normalized + vec2(x - 0.5,y - 0.5) * texel) - get_normal_roughness(uv_normalized + vec2(-x + 0.5,-y + 0.5) * texel));
+			colorOutline += abs(texture(color_texture, uv_normalized + vec2(x - 0.5,y - 0.5) * texel).z - texture(color_texture, uv_normalized + vec2(-x + 0.5,-y + 0.5) * texel).z);
+		}
+	}
 	//outline
-	float depth = get_linear_depth(uv_normalized + vec2(_Step,0.) * texel) - get_linear_depth(uv_normalized + vec2(-_Step,0.) * texel);
-	depth += get_linear_depth(uv_normalized + vec2(0.,_Step) * texel) - get_linear_depth(uv_normalized + vec2(0.,-_Step) * texel);
+	//float depth = get_linear_depth(uv_normalized + vec2(_Step,0.) * texel) - get_linear_depth(uv_normalized + vec2(-_Step,0.) * texel);
+	//depth += get_linear_depth(uv_normalized + vec2(0.,_Step) * texel) - get_linear_depth(uv_normalized + vec2(0.,-_Step) * texel);
 	
-	vec4 normal = get_normal_roughness(uv_normalized + vec2(_Step,0.) * texel) - get_normal_roughness(uv_normalized + vec2(-_Step,0.) * texel);
-	normal += get_normal_roughness(uv_normalized + vec2(0.,_Step) * texel) - get_normal_roughness(uv_normalized + vec2(0.,-_Step) * texel);
+	//vec4 normal = get_normal_roughness(uv_normalized + vec2(_Step,0.) * texel) - get_normal_roughness(uv_normalized + vec2(-_Step,0.) * texel);
+	//normal += get_normal_roughness(uv_normalized + vec2(0.,_Step) * texel) - get_normal_roughness(uv_normalized + vec2(0.,-_Step) * texel);
 	
 	normal = pow(normal, vec4(3,3,3,3));
 
@@ -82,16 +95,16 @@ void main() {
     ray.z = 1;
 
 	float diff = dot(ray,get_normal_roughness(uv_normalized).xyz);
-	float colorOutline = 0.;
+	
 	
 
-	colorOutline = abs(texture(color_texture, uv_normalized + vec2(_Step,0.) * texel).z - texture(color_texture, uv_normalized + vec2(-_Step,0.) * texel).z);
-	colorOutline += abs(texture(color_texture, uv_normalized + vec2(0., _Step) * texel).z - texture(color_texture, uv_normalized + vec2(0.,-_Step) * texel).z);
-	colorOutline = colorOutline > 0.01 ? 1. : 0.;
+	//colorOutline = abs(texture(color_texture, uv_normalized + vec2(_Step,0.) * texel).z - texture(color_texture, uv_normalized + vec2(-_Step,0.) * texel).z);
+	//colorOutline += abs(texture(color_texture, uv_normalized + vec2(0., _Step) * texel).z - texture(color_texture, uv_normalized + vec2(0.,-_Step) * texel).z);
+	colorOutline = colorOutline != 0.0 ? 1. : 0.;
 
-	float outline = colorOutline + length(abs(normal)) + abs(depth) * diff;
+	float outline = colorOutline + (length(abs(normal)) + abs(depth) * diff);
 	//outline += colorOutline;
-	vec4 outlineVec = vec4((outline) > 0.1 ? 1. : 0. );
+	vec4 outlineVec = vec4((outline) > 0.6 ? 1. : 0. );
 	//outlineVec.w = 1;
 	// Read from our color buffer.
 

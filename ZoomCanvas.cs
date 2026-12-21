@@ -25,9 +25,9 @@ public partial class ZoomCanvas : CanvasLayer
 			Tween tween = CreateTween();
 			tween.SetTrans(Tween.TransitionType.Linear);
 			tween.SetEase(Tween.EaseType.Out);
-			tween.TweenMethod(Callable.From<float>(ZoomTween), zoomV, PaintingController.instance.zoomAmount, 10f);
+			tween.TweenMethod(Callable.From<float>(ZoomTween), zoomV, PaintingController.instance.zoomAmount, 1f);
 			tween.SetTrans(Tween.TransitionType.Linear);
-			tween.Parallel().TweenMethod(Callable.From<Vector2>(PositionTween), zoomP, PaintingController.instance.zoomPosition, 10f);
+			tween.Parallel().TweenMethod(Callable.From<Vector2>(PositionTween), zoomP, PaintingController.instance.zoomPosition, 1f);
 		}
 		else
 		{

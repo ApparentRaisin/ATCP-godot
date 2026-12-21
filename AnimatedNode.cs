@@ -3,29 +3,28 @@ using Godot.Collections;
 using System;
 
 [Tool]
-public partial class AnimatedNode : Node3D
+public partial class AnimatedNode : MeshInstance3D
 {
-	AnimationPlayer thisAnimationPlayer;
+	[Export] AnimationPlayer thisAnimationPlayer;
+	[Export] RigidBody3D thisRigid;
+	[Export] Node3D thisParent;
 
 	SceneData currentScene;
 
 	int animatedRefrence;
 
 	Transform3D[] thisTransforms = new Transform3D[128];
-
-	[Export] MeshInstance3D animatedObjectMesh;
-	[Export] Node3D animatedBody;
+	
 	public ShaderMaterial material;
     public override void _Ready()
     {
-        thisAnimationPlayer = GetChild<AnimationPlayer>(0);
 		GameControl.instance.OnGameStateChanged += OnChangeState;
 
 		if(animatedRefrence == -1)
 			QueueFree();
 		
-		material = (ShaderMaterial)animatedObjectMesh.GetSurfaceOverrideMaterial(0).Duplicate(true);
-		animatedObjectMesh.SetSurfaceOverrideMaterial(0, material);
+		material = (ShaderMaterial)this.GetSurfaceOverrideMaterial(0).Duplicate(true);
+		this.SetSurfaceOverrideMaterial(0, material);
 		PaintingController.instance.paintingMaterials.Add(material);
 		material.SetShaderParameter("_CapturedTransforms", new Array<Transform3D>(thisTransforms));
 
@@ -43,7 +42,7 @@ public partial class AnimatedNode : Node3D
     {
 		try 
 		{
-			SceneData parent = GetParent<SceneData>();
+			SceneData parent = thisParent.GetParent<SceneData>();
 			if(currentScene != parent)
 			{
 				if(currentScene != null)
@@ -74,7 +73,8 @@ public partial class AnimatedNode : Node3D
 		if(GameControl.instance.currentGameState == GameState.playing)
 		{
 			isPlaying = true;
-			thisAnimationPlayer.Play();
+			thisAnimationPlayer?.Play();
+			thisRigid?.Freeze = false;
 		}
 		else if(isPlaying)
 		{
@@ -88,10 +88,11 @@ public partial class AnimatedNode : Node3D
 
 	public Transform3D CollectTransform()
 	{
-		thisAnimationPlayer.Pause();
+		thisAnimationPlayer?.Pause();
+		thisRigid?.Freeze = true;
 		Transform3D tempTrans = new Transform3D();
-		tempTrans.Basis = animatedBody.GlobalTransform.Basis;
-		tempTrans.Origin = animatedBody.GlobalTransform.Origin;
+		tempTrans.Basis = this.GlobalTransform.Basis;
+		tempTrans.Origin = this.GlobalTransform.Origin;
 		return tempTrans;
 
 	}

@@ -81,6 +81,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.50103676, 1.2108045)
 
 [node name="Sphere_004" type="MeshInstance3D" parent="RightFoot" unique_id=606327197]
 transform = Transform3D(-100, -8.742278e-06, -4.371139e-06, 4.371139e-06, 1.9106854e-13, -100, 8.742278e-06, -100, 1.9106854e-13, 0, 0.05, 0)
+layers = 32
 mesh = SubResource("ArrayMesh_fnvu5")
 surface_material_override/0 = ExtResource("2_fw3g0")
 
@@ -98,6 +99,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16418883, 1.0115829)
 
 [node name="Sphere_004" type="MeshInstance3D" parent="LeftFoot" unique_id=1657762530]
 transform = Transform3D(-100, -8.742267e-06, -4.371139e-06, 4.371139e-06, 1.9106854e-13, -100, 8.742278e-06, -100, 1.9106856e-13, 0, 0.005, 0)
+layers = 32
 mesh = SubResource("ArrayMesh_fnvu5")
 surface_material_override/0 = ExtResource("2_fw3g0")
 
@@ -114,7 +116,8 @@ feetSpread = 0.2
 footHeight = 0.2
 forward = 10.0
 
-[node name="Sphere" parent="ATCPCharBody" index="0" unique_id=332651694]
+[node name="Sphere" parent="ATCPCharBody" index="0" unique_id=1466697054]
+layers = 32
 surface_material_override/0 = ExtResource("4_fw3g0")
 
 [node name="RightArm" type="Node3D" parent="ATCPCharBody" unique_id=1898415265]
@@ -169,6 +172,7 @@ settings/0/use_virtual_end = false
 settings/0/extend_end_bone = false
 
 [node name="Sphere_002" type="MeshInstance3D" parent="ATCPCharBody/RightArm/Skeleton3D" unique_id=1300611783]
+layers = 32
 cast_shadow = 0
 lod_bias = 30.751
 instance_shader_parameters/_Elbow = Vector3(-0.8234597, -0.5073986, 0.25389147)
@@ -235,12 +239,13 @@ settings/0/extend_end_bone = false
 
 [node name="Sphere_004" type="MeshInstance3D" parent="ATCPCharBody/RightLeg/Skeleton3D" unique_id=697792513]
 transform = Transform3D(1, 0, -1.0022246e-21, 0, 1, 0, -1.0022246e-21, 0, 1, 0, 0, 0)
+layers = 32
 cast_shadow = 0
 lod_bias = 30.751
-instance_shader_parameters/_Elbow = Vector3(-0.13131183, 0.75236976, 0.64552057)
+instance_shader_parameters/_Elbow = Vector3(-0.13131183, 0.7523698, 0.6455206)
 instance_shader_parameters/_Endpoint = Vector3(0, 0, 1.0000001)
 instance_shader_parameters/_Factor = 0.58
-instance_shader_parameters/_Hand = Vector3(-0.18373583, 0.024157763, 1.3288646)
+instance_shader_parameters/_Hand = Vector3(-0.18373573, 0.024157941, 1.3288648)
 instance_shader_parameters/_Offset = 0.0
 instance_shader_parameters/_SetHand = 1.0
 mesh = SubResource("ArrayMesh_usfa8")
@@ -299,6 +304,7 @@ settings/0/use_virtual_end = false
 settings/0/extend_end_bone = false
 
 [node name="Sphere_002" type="MeshInstance3D" parent="ATCPCharBody/LeftArm/Skeleton3D" unique_id=703583818]
+layers = 32
 cast_shadow = 0
 lod_bias = 30.751
 instance_shader_parameters/_Elbow = Vector3(0.8233624, -0.5075634, 0.2538774)
@@ -365,6 +371,7 @@ settings/0/extend_end_bone = false
 
 [node name="Sphere_004" type="MeshInstance3D" parent="ATCPCharBody/LeftLeg/Skeleton3D" unique_id=919747394]
 transform = Transform3D(1, 0, 8.489476e-22, 0, 1, 0, 8.489476e-22, 0, 1, 0, 0, 0)
+layers = 32
 cast_shadow = 0
 lod_bias = 30.751
 instance_shader_parameters/_Elbow = Vector3(-0.098572165, 0.7125925, 0.69461894)

@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://cse3yvv5woq54"]
+[gd_scene format=4 uid="uid://cse3yvv5woq54"]
 
 [ext_resource type="Script" uid="uid://bb7m8sfksse8g" path="res://FirstPersonDrifter/FirstPersonDrifter.cs" id="1_myinc"]
 [ext_resource type="Script" uid="uid://dq4ppx5fw8cs5" path="res://SceneData.cs" id="1_nq4wj"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://cbvok1mby176p" path="res://PlayerData.cs" id="3_2au82"]
 [ext_resource type="Shader" uid="uid://5np8q68xplme" path="res://SpatialShaders/DepthCapture.gdshader" id="3_ivycn"]
 [ext_resource type="Texture2D" uid="uid://bhuywbvssgvoa" path="res://GlobalTextures/1616hsl.png" id="3_q080f"]
+[ext_resource type="Script" uid="uid://b58smjtphef4x" path="res://PickupController.cs" id="4_64lb8"]
 [ext_resource type="Material" uid="uid://rt4iyhcnsu2q" path="res://PaintingMaterial.tres" id="4_aq4fw"]
 [ext_resource type="Script" uid="uid://tn8fcj8ehy3a" path="res://Compositor/FinalCompositorEffect.cs" id="4_pgodg"]
 [ext_resource type="Script" uid="uid://cgjtne0hskf7p" path="res://WorldMaterials.cs" id="5_ivycn"]
@@ -44,27 +45,17 @@
 [ext_resource type="Script" uid="uid://bbkvu4kwtndu7" path="res://SpawnController.cs" id="40_ifirh"]
 [ext_resource type="PackedScene" uid="uid://dpxonwqq870ba" path="res://MultiplayerController.tscn" id="41_ifirh"]
 [ext_resource type="Script" uid="uid://cr3auu0ab03m3" path="res://AnimatedNode.cs" id="42_r51hy"]
+[ext_resource type="Script" uid="uid://dd1a3olayssro" path="res://SignController.cs" id="45_63jgq"]
 [ext_resource type="PackedScene" uid="uid://boyjfvroaj5ou" path="res://SolidColorTestObject.fbx" id="45_pgodg"]
+[ext_resource type="Script" uid="uid://c5r56fgyylylo" path="res://ImageCompare.cs" id="46_64lb8"]
+
+[sub_resource type="Compositor" id="Compositor_pgodg"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_dqxiu"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_aq4fw"]
 render_priority = 0
 shader = ExtResource("3_ivycn")
-
-[sub_resource type="CompositorEffect" id="CompositorEffect_r51hy"]
-resource_local_to_scene = false
-resource_name = ""
-enabled = true
-effect_callback_type = 4
-needs_motion_vectors = false
-needs_normal_roughness = true
-script = ExtResource("4_pgodg")
-colorLookup = ExtResource("3_q080f")
-metadata/_custom_type_script = "uid://tn8fcj8ehy3a"
-
-[sub_resource type="Compositor" id="Compositor_5utkn"]
-compositor_effects = Array[CompositorEffect]([SubResource("CompositorEffect_r51hy")])
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_dqxiu"]
 viewport_path = NodePath("DepthCapture")
@@ -75,6 +66,20 @@ viewport_path = NodePath("DepthCapture")
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_g2xtj"]
 
+[sub_resource type="CompositorEffect" id="CompositorEffect_njggr"]
+resource_local_to_scene = false
+resource_name = ""
+enabled = true
+effect_callback_type = 4
+needs_motion_vectors = false
+needs_normal_roughness = true
+script = ExtResource("4_pgodg")
+colorLookup = ExtResource("3_q080f")
+metadata/_custom_type_script = "uid://tn8fcj8ehy3a"
+
+[sub_resource type="Compositor" id="Compositor_njggr"]
+compositor_effects = Array[CompositorEffect]([SubResource("CompositorEffect_njggr")])
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_dqxiu"]
 shader = ExtResource("18_iw7q2")
 shader_parameter/_Zoom = 0.0
@@ -82,6 +87,9 @@ shader_parameter/_Position = Vector2(0, 0)
 shader_parameter/_MousePosition = Vector2(0, 0)
 shader_parameter/_BrushSize = 0.0
 shader_parameter/_Painting = 0.0
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_myinc"]
+data = PackedVector3Array(-6.414917, -0.18896484, 8.359802, -6.414917, -0.18896484, -8.359802, -6.414917, 0.18896484, -8.359802, 6.414917, -0.18896484, -8.359802, -6.414917, -0.18896484, -8.359802, -6.414917, -0.18896484, 8.359802, -6.414917, 0.18896484, -8.359802, -6.414917, -0.18896484, -8.359802, 6.414917, -0.18896484, -8.359802, -6.414917, 0.18896484, -8.359802, -6.414917, 0.18896484, 8.359802, -6.414917, -0.18896484, 8.359802, -6.414917, -0.18896484, 8.359802, -6.414917, 0.18896484, 8.359802, 6.414917, 0.18896484, 8.359802, 6.414917, 0.18896484, 8.359802, -6.414917, 0.18896484, 8.359802, -6.414917, 0.18896484, -8.359802, -6.414917, -0.18896484, 8.359802, 6.414917, -0.18896484, 8.359802, 6.414917, -0.18896484, -8.359802, 6.414917, 0.18896484, 8.359802, 6.414917, -0.18896484, 8.359802, -6.414917, -0.18896484, 8.359802, 6.414917, -0.18896484, -8.359802, 6.414917, -0.18896484, 8.359802, 6.414917, 0.18896484, 8.359802, 6.414917, -0.18896484, -8.359802, 6.414917, 0.18896484, -8.359802, -6.414917, 0.18896484, -8.359802, -6.414917, 0.18896484, -8.359802, 6.414917, 0.18896484, -8.359802, 6.414917, 0.18896484, 8.359802, 6.414917, 0.18896484, 8.359802, 6.414917, 0.18896484, -8.359802, 6.414917, -0.18896484, -8.359802)
 
 [sub_resource type="Animation" id="Animation_ifirh"]
 length = 0.001
@@ -115,8 +123,65 @@ _data = {
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dqxiu"]
 
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_myinc"]
-data = PackedVector3Array(-6.414917, -0.18896484, 8.359802, -6.414917, -0.18896484, -8.359802, -6.414917, 0.18896484, -8.359802, 6.414917, -0.18896484, -8.359802, -6.414917, -0.18896484, -8.359802, -6.414917, -0.18896484, 8.359802, -6.414917, 0.18896484, -8.359802, -6.414917, -0.18896484, -8.359802, 6.414917, -0.18896484, -8.359802, -6.414917, 0.18896484, -8.359802, -6.414917, 0.18896484, 8.359802, -6.414917, -0.18896484, 8.359802, -6.414917, -0.18896484, 8.359802, -6.414917, 0.18896484, 8.359802, 6.414917, 0.18896484, 8.359802, 6.414917, 0.18896484, 8.359802, -6.414917, 0.18896484, 8.359802, -6.414917, 0.18896484, -8.359802, -6.414917, -0.18896484, 8.359802, 6.414917, -0.18896484, 8.359802, 6.414917, -0.18896484, -8.359802, 6.414917, 0.18896484, 8.359802, 6.414917, -0.18896484, 8.359802, -6.414917, -0.18896484, 8.359802, 6.414917, -0.18896484, -8.359802, 6.414917, -0.18896484, 8.359802, 6.414917, 0.18896484, 8.359802, 6.414917, -0.18896484, -8.359802, 6.414917, 0.18896484, -8.359802, -6.414917, 0.18896484, -8.359802, -6.414917, 0.18896484, -8.359802, 6.414917, 0.18896484, -8.359802, 6.414917, 0.18896484, 8.359802, 6.414917, 0.18896484, 8.359802, 6.414917, 0.18896484, -8.359802, 6.414917, -0.18896484, -8.359802)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_504yj"]
+resource_name = "Material"
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.9063318, 0.9063318, 0.9063318, 1)
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 0.0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_64ywq"]
+_surfaces = [{
+"aabb": AABB(-1000, -50000, -16000.002, 3393.5977, 51000, 32000.004),
+"format": 34359742465,
+"index_count": 120,
+"index_data": PackedByteArray("AAABAAIAAgADAAAAAQAAAAQAAgABAAUABAAFAAEABQAGAAIAAwACAAYABQAEAAcABwAGAAUACAAEAAAABwAEAAgAAAADAAgACAAGAAcABgAIAAMACQAKAAsADAALAAoACwANAAkADQALAAwACgAJAA4ADgAJAA0ADAAPAA0ADQAPAA4AEAAPAAwADgAPABAACgARAAwADgARAAoAEgAMABEADAASABAAEwARAA4AEQATABIADgAUABMAEAAUAA4AFQASABMAEgAVABYAFgAQABIAEwAXABUAFwATABQAEAAWABgAFAAYABcAGAAUABAA"),
+"lods": [18448.93, PackedByteArray("AAABAAIAAgADAAAAAQAAAAQAAgABAAUABAAFAAEABQAGAAIAAwACAAYABQAEAAcABwAGAAUACAAEAAAABwAEAAgAAAADAAgACAAGAAcABgAIAAMA")],
+"name": "Material",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 25,
+"vertex_data": PackedByteArray("AAB6xABQQ8cAAHrEAAB6xABQQ8cAAHpEAAB6RABQQ8cAAHpEAAB6RABQQ8cAAHrEAAB6xAAAesQAAHrEAAB6xAAAesQAAHpEAAB6RAAAesQAAHpEAAAAAAAAekQAAAAAAAB6RAAAesQAAHrE8r7aw/6vM8cCAHpG8r7aw/6vM8cCAHrG8r7awwPA2sYCAHrGkJkVRQPA2sYCAHrG8r7awwPA2sYCAHpGkJkVRf6vM8cCAHpGkJkVRQPA2sYCAHpGkJkVRX5Q38YL33BGkJkVRf6vM8cCAHrGkJkVRX5Q38YL33DGkJkVRcFnMccL33DGkJkVRcFnMccL33BG52aQRH5Q38YL33DG52aQRH5Q38YL33BG52aQRMFnMccL33DG52aQRMFnMccL33BG")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_skqxx"]
+resource_name = "Cube"
+_surfaces = [{
+"aabb": AABB(-1000, -50000, -16000.002, 3393.5977, 51000, 32000.004),
+"attribute_data": PackedByteArray("JTjrPT4MRD8lOOs95L1HP/WqzT3kvUc/9arNPT4MRD/1qs09mFpAP/WqzT0+DEQ/xR2wPT4MRD/FHbA9mFpAP/WqzT2Kb0s/9arNPTEhTz/FHbA9MSFPP8UdsD2Kb0s/LVehPRLlRT/FHbA95L1HP5GQkj3kvUc/9arNPT4MRD/1qs095L1HP8UdsD3kvUc/xR2wPT4MRD/1qs095L1HP/WqzT2Kb0s/xR2wPYpvSz/FHbA95L1HPy1XoT0S5UU/kZCSPT4MRD/FHbA9PgxEP5GQkj3kvUc/kZCSPT4MRD8tV6E9EuVFP8UdsD0+DEQ/xR2wPeS9Rz8tV6E9EuVFP/WqzT2Kb0s/9arNPTEhTz/FHbA9MSFPP8UdsD2Kb0s/9arNPeS9Rz/1qs09im9LP8UdsD2Kb0s/xR2wPeS9Rz9ttcw9gh1EP221zD2CHUQ/bbXMPaCsRz9ttcw9oKxHP/WqzT2YWkA/9arNPT4MRD/FHbA9PgxEP8UdsD2YWkA/xR2wPT4MRD/FHbA95L1HP5GQkj3kvUc/kZCSPT4MRD8lOOs9PgxEPyU46z3kvUc/9arNPeS9Rz/1qs09PgxEP/WqzT3kvUc/xR2wPeS9Rz9RE7E9oKxHP8UdsD0+DEQ/bbXMPaCsRz9RE7E9gh1EP221zD2CHUQ/9arNPT4MRD9ttcw9oKxHP221zD2grEc/UROxPaCsRz9RE7E9oKxHP1ETsT2CHUQ/UROxPYIdRD9ttcw9gh1EP221zD2CHUQ/UROxPaCsRz9RE7E9oKxHP1ETsT2CHUQ/UROxPYIdRD8="),
+"format": 34359742487,
+"index_count": 120,
+"index_data": PackedByteArray("AAABAAIAAgADAAAABAAFAAYABgAHAAQACAAJAAoACgALAAgADAANAA4ADwAQABEAEQASAA8AEwAUABUAFQAWABMAIAAhACIAIgAjACAAJAAlACYAJgAnACQAKAApACoAKgArACgALAAtAC4ALgAvACwAMAAxADIAMgAzADAANAA1ADYANgA3ADQAFwAYABkAGgAbABwAHQAeAB8AOAA5ADoAOgA5ADsAOgA8ADgAOwA9ADoAOAA8AD4APQA7AD8APgA/ADgAPwA+AD0AQABBAEIAQgBDAEAARABFAEYARgBHAEQASABJAEoASgBLAEgA"),
+"lods": [18448.93, PackedByteArray("AAABAAIAAgADAAAABAAFAAYABgAHAAQACAAJAAoACgALAAgADAANAA4ADwAQABEAEQASAA8AEwAUABUAFQAWABMAFwAYABkAGgAbABwAHQAeAB8A")],
+"material": SubResource("StandardMaterial3D_504yj"),
+"name": "Material",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 76,
+"vertex_data": PackedByteArray("AAB6xABQQ8cAAHrEAAB6xABQQ8cAAHpEAAB6RABQQ8cAAHpEAAB6RABQQ8cAAHrEAAB6xABQQ8cAAHrEAAB6RABQQ8cAAHrEAAB6RAAAesQAAHrEAAB6xAAAesQAAHrEAAB6xABQQ8cAAHpEAAB6xABQQ8cAAHrEAAB6xAAAesQAAHrEAAB6xAAAesQAAHpEAAAAAAAAekQAAAAAAAB6RAAAesQAAHpEAAB6xAAAesQAAHpEAAB6RABQQ8cAAHrEAAB6RABQQ8cAAHpEAAB6RAAAesQAAHpEAAB6RAAAesQAAHrEAAB6RABQQ8cAAHpEAAB6xABQQ8cAAHpEAAB6xAAAesQAAHpEAAB6RAAAesQAAHpEAAAAAAAAekQAAAAAAAB6xAAAesQAAHrEAAB6RAAAesQAAHrEAAB6xAAAesQAAHpEAAB6xAAAesQAAHrEAAAAAAAAekQAAAAAAAB6RAAAesQAAHrEAAB6RAAAesQAAHpEAAAAAAAAekQAAAAA8r7aw/6vM8cCAHpG8r7aw/6vM8cCAHrG8r7awwPA2sYCAHrG8r7awwPA2sYCAHpGkJkVRf6vM8cCAHpG8r7aw/6vM8cCAHpG8r7awwPA2sYCAHpGkJkVRQPA2sYCAHpG52aQRMFnMccL33DGkJkVRcFnMccL33DGkJkVRcFnMccL33BG52aQRMFnMccL33BG8r7aw/6vM8cCAHrGkJkVRf6vM8cCAHrGkJkVRQPA2sYCAHrG8r7awwPA2sYCAHrGkJkVRQPA2sYCAHrGkJkVRQPA2sYCAHpG8r7awwPA2sYCAHpG8r7awwPA2sYCAHrG8r7aw/6vM8cCAHrG8r7aw/6vM8cCAHpGkJkVRf6vM8cCAHpGkJkVRf6vM8cCAHrGkJkVRf6vM8cCAHpGkJkVRQPA2sYCAHpGkJkVRX5Q38YL33BGkJkVRQPA2sYCAHrGkJkVRcFnMccL33BGkJkVRX5Q38YL33DGkJkVRcFnMccL33DGkJkVRf6vM8cCAHrG52aQRMFnMccL33BGkJkVRcFnMccL33BGkJkVRX5Q38YL33BG52aQRH5Q38YL33BG52aQRH5Q38YL33DGkJkVRX5Q38YL33DGkJkVRcFnMccL33DG52aQRMFnMccL33DG52aQRH5Q38YL33BGkJkVRX5Q38YL33BGkJkVRX5Q38YL33DG52aQRH5Q38YL33DG/38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7///////38AgP//////fwCA//////9/AID//////38AgAAA/3//fwCAAAD/f/9/AIAAAP9//38AgAAA/3//fwCA/3+qqv///7//f6qq////v/9/qqr///+/////f/9/AID///9//38AgP///3//fwCA////f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgFTV//////+/VNX//////79U1f//////v6oqqqqqqqnqqiqqqqqqqeqqKqqqqqqp6lTVqqqpqlSVVNWqqqmqVJVU1aqqqapUlQAA/3//fwCAAAD/f/9/AIAAAP9//38AgAAA/3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f///////P/9///////8//3///////z//f///////P///////fwCA//////9/AID//////38AgP//////fwCA/3///////7//f///////v/9///////+//3///////7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v////3//fwCA////f/9/AID///9//38AgP///3//fwCA////fwCAAID///9//38AgP///3//fwCA////f/9/AID/////////P/////////8//////////z//////////P/9//3////8//3//f////z//f/9/////P/9//3////8//38AAP///z//fwAA////P/9/AAD///8//38AAP///z8=")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_64ywq")
+
+[sub_resource type="QuadMesh" id="QuadMesh_pgodg"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_pcmbp"]
+viewport_path = NodePath("Scene/SignObject/Cube/MeshInstance3D/SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hkh1m"]
+resource_local_to_scene = true
+shading_mode = 0
+albedo_texture = SubResource("ViewportTexture_pcmbp")
+
+[sub_resource type="Compositor" id="Compositor_i5u55"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pgodg"]
+size = Vector3(1.0148926, 0.5840454, 0.117614746)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hkh1m"]
+size = Vector3(0.09472656, 1.612793, 0.07348633)
 
 [node name="Test" type="Node3D" unique_id=216118563]
 
@@ -131,9 +196,10 @@ size = Vector2i(960, 540)
 
 [node name="DepthCamera" type="Camera3D" parent="DepthCapture" unique_id=1989778373]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+compositor = SubResource("Compositor_pgodg")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="DepthCapture/DepthCamera" unique_id=1451023079]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, -0.475)
+transform = Transform3D(1.5729783, 0, 0, 0, 1.2590054, 0, 0, 0, 1.9676924, 0, 0, -0.475)
 layers = 524288
 mesh = SubResource("QuadMesh_dqxiu")
 surface_material_override/0 = SubResource("ShaderMaterial_aq4fw")
@@ -153,8 +219,7 @@ gravity = Vector3(0, -1, 0)
 
 [node name="Camera3D" type="Camera3D" parent="FirstPersonDrifter" unique_id=924627856 node_paths=PackedStringArray("depthCaptureViewPort")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
-cull_mask = 524287
-compositor = SubResource("Compositor_5utkn")
+cull_mask = 33
 script = ExtResource("2_njov2")
 depthCapture = SubResource("ViewportTexture_dqxiu")
 depthCaptureViewPort = NodePath("../../DepthCapture")
@@ -162,6 +227,9 @@ color = 61
 
 [node name="RemoteTransform3D" type="RemoteTransform3D" parent="FirstPersonDrifter/Camera3D" unique_id=1188317678]
 remote_path = NodePath("../../../DepthCapture/DepthCamera")
+
+[node name="Node3D" type="Node3D" parent="FirstPersonDrifter/Camera3D" unique_id=661223631]
+script = ExtResource("4_64lb8")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FirstPersonDrifter" unique_id=1806443505]
 shape = SubResource("CapsuleShape3D_dqxiu")
@@ -172,6 +240,7 @@ script = ExtResource("3_2au82")
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=827486819]
 environment = SubResource("Environment_dqxiu")
 camera_attributes = SubResource("CameraAttributesPractical_g2xtj")
+compositor = SubResource("Compositor_njggr")
 script = ExtResource("5_ivycn")
 shaderMaterials = Array[ShaderMaterial]([ExtResource("4_aq4fw")])
 
@@ -1363,58 +1432,6 @@ multi = ExtResource("41_ifirh")
 [node name="Scene" type="Node3D" parent="." unique_id=1397757640]
 script = ExtResource("1_nq4wj")
 
-[node name="AnimatedObjectParent" type="Node3D" parent="Scene" unique_id=461615487 node_paths=PackedStringArray("animatedObjectMesh", "animatedBody")]
-transform = Transform3D(1.875, 0, 0, 0, 1.875, 0, 0, 0, 1.875, 2.6282728, -0.6241287, -4.042678)
-script = ExtResource("42_r51hy")
-animatedObjectMesh = NodePath("AnimatableBody3D/MeshInstance3D")
-animatedBody = NodePath("AnimatableBody3D")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Scene/AnimatedObjectParent" unique_id=195393961]
-reset_on_save = false
-root_motion_local = true
-callback_mode_process = 0
-callback_mode_method = 1
-libraries/ = SubResource("AnimationLibrary_nq4wj")
-autoplay = &"Spin"
-
-[node name="AnimatableBody3D" type="AnimatableBody3D" parent="Scene/AnimatedObjectParent" unique_id=1344882448]
-transform = Transform3D(-0.99999994, 0, -8.742277e-08, 0, 0.99999994, 0, 8.742277e-08, 0, -0.99999994, 0, 0, 0)
-sync_to_physics = false
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Scene/AnimatedObjectParent/AnimatableBody3D" unique_id=742872868]
-layers = 7
-mesh = SubResource("SphereMesh_iaxgj")
-surface_material_override/0 = ExtResource("9_q080f")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Scene/AnimatedObjectParent/AnimatableBody3D" unique_id=1997854056]
-shape = SubResource("BoxShape3D_dqxiu")
-
-[node name="AnimatedObjectParent2" type="Node3D" parent="Scene" unique_id=1320013606 node_paths=PackedStringArray("animatedObjectMesh", "animatedBody")]
-transform = Transform3D(1.875, 0, 0, 0, 1.875, 0, 0, 0, 1.875, 2.6282728, -0.6241287, -7.420022)
-script = ExtResource("42_r51hy")
-animatedObjectMesh = NodePath("AnimatableBody3D/MeshInstance3D")
-animatedBody = NodePath("AnimatableBody3D")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Scene/AnimatedObjectParent2" unique_id=300503992]
-reset_on_save = false
-root_motion_local = true
-callback_mode_process = 0
-callback_mode_method = 1
-libraries/ = SubResource("AnimationLibrary_nq4wj")
-autoplay = &"Spin"
-
-[node name="AnimatableBody3D" type="AnimatableBody3D" parent="Scene/AnimatedObjectParent2" unique_id=1254420019]
-transform = Transform3D(-0.99999994, 0, -8.742277e-08, 0, 0.99999994, 0, 8.742277e-08, 0, -0.99999994, 0, 0, 0)
-sync_to_physics = false
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Scene/AnimatedObjectParent2/AnimatableBody3D" unique_id=1972485890]
-layers = 7
-mesh = SubResource("SphereMesh_iaxgj")
-surface_material_override/0 = ExtResource("9_q080f")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Scene/AnimatedObjectParent2/AnimatableBody3D" unique_id=363589501]
-shape = SubResource("BoxShape3D_dqxiu")
-
 [node name="StaticBody3D" type="StaticBody3D" parent="Scene" unique_id=760803741]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3548584, -1.4567628, -1.7333374)
 collision_layer = 7
@@ -1428,10 +1445,74 @@ material = ExtResource("4_aq4fw")
 [node name="CSGBakedCollisionShape3D" type="CollisionShape3D" parent="Scene/StaticBody3D" unique_id=1800881061]
 shape = SubResource("ConcavePolygonShape3D_myinc")
 
+[node name="AnimatedObjectParent" type="Node3D" parent="Scene" unique_id=461615487]
+transform = Transform3D(1.875, 0, 0, 0, 1.875, 0, 0, 0, 1.875, 2.6282728, -0.6241287, -4.042678)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Scene/AnimatedObjectParent" unique_id=195393961]
+reset_on_save = false
+root_motion_local = true
+callback_mode_process = 0
+callback_mode_method = 1
+libraries/ = SubResource("AnimationLibrary_nq4wj")
+autoplay = &"Spin"
+
+[node name="AnimatableBody3D" type="AnimatableBody3D" parent="Scene/AnimatedObjectParent" unique_id=1344882448]
+transform = Transform3D(-0.99999994, 0, -8.742277e-08, 0, 0.99999994, 0, 8.742277e-08, 0, -0.99999994, 0, 0, 0)
+sync_to_physics = false
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Scene/AnimatedObjectParent/AnimatableBody3D" unique_id=742872868 node_paths=PackedStringArray("thisAnimationPlayer", "thisParent")]
+layers = 7
+mesh = SubResource("SphereMesh_iaxgj")
+surface_material_override/0 = ExtResource("9_q080f")
+script = ExtResource("42_r51hy")
+thisAnimationPlayer = NodePath("../../AnimationPlayer")
+thisParent = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scene/AnimatedObjectParent/AnimatableBody3D" unique_id=1997854056]
+shape = SubResource("BoxShape3D_dqxiu")
+
+[node name="SignObject" type="RigidBody3D" parent="Scene" unique_id=1607731176 groups=["Sign"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35450816, 0.024421334, -2.4950051)
+script = ExtResource("45_63jgq")
+
+[node name="Cube" type="MeshInstance3D" parent="Scene/SignObject" unique_id=2005781672 node_paths=PackedStringArray("thisRigid", "thisParent")]
+transform = Transform3D(4.1307257e-12, 4.756368e-12, 3.1500003e-05, 0, -3.1500003e-05, 4.756368e-12, 3.1500003e-05, -6.2372215e-19, -4.1307257e-12, 0, 0, 0)
+layers = 32
+mesh = SubResource("ArrayMesh_skqxx")
+surface_material_override/0 = ExtResource("9_q080f")
+script = ExtResource("42_r51hy")
+thisRigid = NodePath("..")
+thisParent = NodePath("..")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Scene/SignObject/Cube" unique_id=756280232]
+transform = Transform3D(0.00423569, 2.888949e-17, 31746.035, 0.0048772283, -18168.984, -6.2859395e-10, 32300.422, 0.0027434404, -0.00416299, 1689.582, -37069.996, 0.005859375)
+layers = 32
+mesh = SubResource("QuadMesh_pgodg")
+surface_material_override/0 = SubResource("StandardMaterial3D_hkh1m")
+
+[node name="SubViewport" type="SubViewport" parent="Scene/SignObject/Cube/MeshInstance3D" unique_id=473328048]
+handle_input_locally = false
+size = Vector2i(960, 540)
+script = ExtResource("46_64lb8")
+
+[node name="Camera3D" type="Camera3D" parent="Scene/SignObject/Cube/MeshInstance3D/SubViewport" unique_id=1058826256]
+transform = Transform3D(0.8164865, 0, 0.57736456, 0, 1, 0, -0.57736456, 0, 0.8164865, 2.9701622, 0, 3.264775)
+cull_mask = 3
+compositor = SubResource("Compositor_i5u55")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scene/SignObject" unique_id=735712537]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.340576e-05, 1.1590271, 0.030426025)
+shape = SubResource("BoxShape3D_pgodg")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Scene/SignObject" unique_id=557956744]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7614746, 0)
+shape = SubResource("BoxShape3D_hkh1m")
+
 [node name="SolidColorTestObject" parent="." unique_id=919368294 instance=ExtResource("45_pgodg")]
 transform = Transform3D(3.67, 0, 0, 0, 3.67, 0, 0, 0, 3.67, -5.5159345, -1.3491008, -6.520898)
 
 [node name="building_A" parent="SolidColorTestObject" index="0" unique_id=382389017]
+layers = 524289
 surface_material_override/0 = ExtResource("4_aq4fw")
 
 [editable path="SolidColorTestObject"]

@@ -15,6 +15,8 @@ uniform sampler2DArray _CameraTextureArray : filter_nearest;
 uniform int _TexCount;
 uniform int _CurrentTextureRefrence;
 
+uniform int cull_mask;
+
 void vertex() {
 	// Called for every vertex the material is visible on.
 	_VertexPosition = (MODEL_MATRIX * vec4(VERTEX,1));
@@ -58,7 +60,9 @@ void fragment() {
 	// Called for every pixel the material is visible on.
 	vec4 outColor = vec4(0.05859375,0,0,0); //This is white in the color lookup!
 	
-	float uvColor = hash12(floor(UV*16.));
+	float uvColor = hash12(floor(UV*16.)+0.2);
+	
+	
 	
 	for(int i = 0; i < _TexCount; i++){
 		if(i == _CurrentTextureRefrence){
@@ -90,5 +94,12 @@ void fragment() {
 		}
 	}
 	outColor.z = uvColor;
-	ALBEDO = outColor.xyz;//max(outColor.xyz, fwidth(outColor.xyz));
+	if((int(CAMERA_VISIBLE_LAYERS) & cull_mask) == cull_mask){
+		ALBEDO = vec3((floor(UV.x * 16.) + floor(UV.y * 16.) * 16.)/256.,1.,0);
+	}
+	else
+	{
+		ALBEDO = outColor.xyz;
+	}
+	//max(outColor.xyz, fwidth(outColor.xyz));
 }
