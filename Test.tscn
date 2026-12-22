@@ -228,8 +228,11 @@ color = 61
 [node name="RemoteTransform3D" type="RemoteTransform3D" parent="FirstPersonDrifter/Camera3D" unique_id=1188317678]
 remote_path = NodePath("../../../DepthCapture/DepthCamera")
 
-[node name="Node3D" type="Node3D" parent="FirstPersonDrifter/Camera3D" unique_id=661223631]
+[node name="PickupObject" type="Node3D" parent="FirstPersonDrifter/Camera3D" unique_id=661223631]
 script = ExtResource("4_64lb8")
+
+[node name="HoldPoint" type="Node3D" parent="FirstPersonDrifter/Camera3D/PickupObject" unique_id=904392977]
+transform = Transform3D(0.99731445, 0, 0.073238194, 0, 1, 0, -0.073238194, 0, 0.99731445, -0.388, -1.363, -0.769)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FirstPersonDrifter" unique_id=1806443505]
 shape = SubResource("CapsuleShape3D_dqxiu")
@@ -1472,7 +1475,8 @@ thisParent = NodePath("../..")
 shape = SubResource("BoxShape3D_dqxiu")
 
 [node name="SignObject" type="RigidBody3D" parent="Scene" unique_id=1607731176 groups=["Sign"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35450816, 0.024421334, -2.4950051)
+transform = Transform3D(1.125, 0, 0, 0, 1.125, 0, 0, 0, 1.125, -0.35450816, 0.024421334, -2.4950051)
+collision_layer = 11
 script = ExtResource("45_63jgq")
 
 [node name="Cube" type="MeshInstance3D" parent="Scene/SignObject" unique_id=2005781672 node_paths=PackedStringArray("thisRigid", "thisParent")]
@@ -1485,7 +1489,7 @@ thisRigid = NodePath("..")
 thisParent = NodePath("..")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Scene/SignObject/Cube" unique_id=756280232]
-transform = Transform3D(0.00423569, 2.888949e-17, 31746.035, 0.0048772283, -18168.984, -6.2859395e-10, 32300.422, 0.0027434404, -0.00416299, 1689.582, -37069.996, 0.005859375)
+transform = Transform3D(0.0050446047, 8.270435e-11, 31716.125, 0.0046753674, -17231.44, -6.280019e-10, 30963.56, 0.0026018752, -0.0051672133, 1689.5859, -37069.99, 0.0087890625)
 layers = 32
 mesh = SubResource("QuadMesh_pgodg")
 surface_material_override/0 = SubResource("StandardMaterial3D_hkh1m")
