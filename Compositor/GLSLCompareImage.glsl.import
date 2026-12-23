@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://bglqq452hgajj"
+path="res://.godot/imported/GLSLCompareImage.glsl-e9b4c74a175387cf962941588599eee6.res"
+
+[deps]
+
+source_file="res://Compositor/GLSLCompareImage.glsl"
+dest_files=["res://.godot/imported/GLSLCompareImage.glsl-e9b4c74a175387cf962941588599eee6.res"]
+
+[params]
+

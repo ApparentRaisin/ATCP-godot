@@ -232,7 +232,7 @@ remote_path = NodePath("../../../DepthCapture/DepthCamera")
 script = ExtResource("4_64lb8")
 
 [node name="HoldPoint" type="Node3D" parent="FirstPersonDrifter/Camera3D/PickupObject" unique_id=904392977]
-transform = Transform3D(0.99731445, 0, 0.073238194, 0, 1, 0, -0.073238194, 0, 0.99731445, -0.388, -1.363, -0.769)
+transform = Transform3D(0.99731445, 0, 0.073238194, 0, 1, 0, -0.073238194, 0, 0.99731445, -0.47003913, -1.6108603, -0.9782979)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FirstPersonDrifter" unique_id=1806443505]
 shape = SubResource("CapsuleShape3D_dqxiu")

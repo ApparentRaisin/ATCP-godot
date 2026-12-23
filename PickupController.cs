@@ -19,16 +19,20 @@ public partial class PickupController : Node3D
 	{
 		
 		uint mask = 1 << 3;
+		Vector3 down = Vector3.Zero;
+		float dist = 3;
 
 		if(currentHoldingObect != null)
 		{
 			mask = 1 << 1;
+			down = new Vector3(0,2,0);
+			dist = 1;
 		}
 
 		PhysicsDirectSpaceState3D spacestate = GetWorld3D().DirectSpaceState;
 
 		
-		PhysicsRayQueryParameters3D query = PhysicsRayQueryParameters3D.Create(GlobalPosition, GlobalPosition - GlobalTransform.Basis.Z * 3);
+		PhysicsRayQueryParameters3D query = PhysicsRayQueryParameters3D.Create(GlobalPosition, GlobalPosition - GlobalTransform.Basis.Z * dist - down * 0.8f);
 		
 		query.CollisionMask = mask;
 		
